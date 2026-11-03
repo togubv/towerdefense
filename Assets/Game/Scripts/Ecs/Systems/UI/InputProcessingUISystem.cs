@@ -26,6 +26,10 @@ namespace TD
                         ref var buildRequest = ref requestEntity.Get<BuildRequest>();
                         buildRequest.buildingId = clickRequest.id;
                         break;
+
+                    case UIRequestType.NextWave:
+                        requestEntity.Get<StartNextWaveRequest>();
+                        break;
                 }
 
                 _filter.GetEntity(i).Destroy();

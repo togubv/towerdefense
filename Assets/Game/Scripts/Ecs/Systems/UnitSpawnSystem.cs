@@ -25,6 +25,9 @@ namespace TD
                 var data = request.data;
                 var unitEntity = _world.NewEntity();
 
+                ref var unitComponent = ref unitEntity.Get<UnitComponent>();
+                unitComponent.id = data.id;
+
                 ref var position = ref unitEntity.Get<UnitPosition>();
                 position.value = request.worlsPos;
 

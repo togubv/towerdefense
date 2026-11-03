@@ -44,6 +44,7 @@ namespace TD
                     }
                     else
                     {
+                        var unityEntity = _filter.GetEntity(i);
                         var decreaseLiveEntity = _world.NewEntity();
                         ref var decreaseCurrency = ref decreaseLiveEntity.Get<DecreaseCurrencyCommand>();
                         decreaseCurrency.amount = new CurrencyAmount[]
@@ -51,8 +52,16 @@ namespace TD
                                 new() { currency = CurrencyType.Lives, value = 1 }
                             };
 
-                        ref var deadTag = ref _filter.GetEntity(i).Get<IsDeadTag>();
+                        ref var deadTag = ref unityEntity.Get<IsDeadTag>();
                         deadTag.withAnimation = false;
+
+                        if (unityEntity.Has<UnitComponent>())
+                        {
+                            var mobDeathEntity = _world.NewEntity();
+                            ref var mobDeath = ref mobDeathEntity.Get<MobDeathEvent>();
+                            mobDeath.modId = unityEntity.Get<UnitComponent>().id;
+                            mobDeath.isKilled = false;
+                        }
                         continue;
                     }
                 }

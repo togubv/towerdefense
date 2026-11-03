@@ -1,12 +1,23 @@
+using Leopotam.Ecs;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace TD
 {
-    public class GameUIView : MonoBehaviour
+    public class GameUIView : UIView
     {
         [SerializeField] private TMP_Text livesText;
+        [SerializeField] private GameObject nextWaveContainer;
+        [SerializeField] private Button nextWaveButton;
         [SerializeField] private CurrencyContainer[] _currencyContainers;
+
+        private EcsWorld _world;
+
+        public void Init(EcsWorld world)
+        {
+            _world = world;
+        }
 
         public void SetCurrenciesValues(CurrencyAmount[] amount)
         {
@@ -27,6 +38,33 @@ namespace TD
                 var container = GetCurrencyContainer(currency);
                 container.SetValue(value);
             }
+        }
+
+        public void ShowNextWaveContainer()
+        {
+            nextWaveContainer.SetActive(true);
+        }
+
+        private void NextWaveButtonHandler()
+        {
+            nextWaveContainer.SetActive(false);
+            var clickEntity = _world.NewEntity();
+            ref var nextWave = ref clickEntity.Get<ClickUIRequest>();
+            nextWave.requestType = UIRequestType.NextWave;
+        }
+
+        protected override void AddHandlers()
+        {
+            base.AddHandlers();
+
+            nextWaveButton.onClick.AddListener(NextWaveButtonHandler);
+        }
+
+        protected override void RemoveHandlers()
+        {
+            base.RemoveHandlers();
+
+            nextWaveButton.onClick.RemoveListener(NextWaveButtonHandler);
         }
 
         private CurrencyContainer GetCurrencyContainer(CurrencyType currency)

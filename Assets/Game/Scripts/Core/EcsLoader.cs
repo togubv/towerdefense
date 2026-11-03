@@ -18,14 +18,11 @@ namespace TD
         public Transform unitsParent;
         public Transform buildingsParent;
         public Transform projectilesParent;
-        public Transform routesParent;
         public Transform cameraTrans;
         public CinemachineOrbitalFollow cinemachineOrbital;
-        public int unitsAmount;
-        public float spawnCooldown = 1f;
         public float cameraSpeed = 10f;
         public float cameraRotateSpeed = 90f;
-        public string mobId;
+        public string startWaveId;
         public string[] baseBuildingIds;
         public Vector2Int startCell;
         public Vector2Int destinationCell;
@@ -44,6 +41,8 @@ namespace TD
 
         private EcsWorld _world;
         private EcsSystems _systems;
+        private StaticDataProvider _staticData;
+
         private EcsEntity _playerEntity;
         private EcsEntity _gameStateEntity;
         private EcsEntity _cameraEntity;
@@ -57,8 +56,8 @@ namespace TD
 
             objectClickInput.Init(_world);
 
-            var staticData = new StaticDataProvider();
-            staticData.Init();
+            _staticData = new StaticDataProvider();
+            _staticData.Init();
 
             _gridManager = new GridManager(
                 _world,
@@ -75,7 +74,7 @@ namespace TD
             InitPlayer();
             InitGameState();
             InitInputReader();
-            InitUI(staticData);
+            InitUI(_staticData);
 
             _systems
 
@@ -104,14 +103,15 @@ namespace TD
 
                 // GAME
                 .Add(new CurrencySystem(_world, _playerEntity))
-                .Add(new WaveSystem(_world, staticData))
+                .Add(new WaveSpawnSystem(_world, _gridManager))
+                .Add(new WavesUpdateSystem(_world, gameView, _staticData))
 
-                .Add(new BuildRequestSystem(_world, _playerEntity, staticData))
-                .Add(new PlacementInitSystem(_world, staticData))
+                .Add(new BuildRequestSystem(_world, _playerEntity, _staticData))
+                .Add(new PlacementInitSystem(_world, _staticData))
                 .Add(new PlacementUpdateSystem(_world, _playerEntity, _gridManager))
                 .Add(new BuildSpawnSystem(_world, _gridManager))
                 .Add(new BuildingViewSystem(_world, buildingsParent))
-                .Add(new ObjectClickedSystem(_world, upgradeView, staticData, _playerEntity))
+                .Add(new ObjectClickedSystem(_world, upgradeView, _staticData, _playerEntity))
                 .Add(new BuildingUpgradeSystem(_world, _playerEntity))
                 .Add(new BuildingSelectionSystem(_gameStateEntity))
                 .Add(new CameraMovementSystem())
@@ -132,6 +132,7 @@ namespace TD
 
         private void InitUI(StaticDataProvider staticData)
         {
+            gameView.Init(_world);
             barsView.Init();
             barsView.InitCanvas(canvas);
             buildView.Init(_world);
@@ -163,6 +164,8 @@ namespace TD
             _gameStateEntity = _world.NewEntity();
             ref var state = ref _gameStateEntity.Get<GameStateComponent>();
             state.hasSelectedBuilding = false;
+
+            _gameStateEntity.Get<WaveComponent>();
         }
 
         private void InitInputReader()
@@ -202,12 +205,23 @@ namespace TD
 
         private void StartWave()
         {
+            var waveData = _staticData.GetWaveData(startWaveId);
+            var waveMobs = waveData.mobs[0];
+            var mobData = _staticData.GetMobData(waveMobs.mobId);
+
             var waveEntity = _world.NewEntity();
-            ref var wave = ref waveEntity.Get<WaveComponent>();
-            wave.mobId = mobId;
-            wave.spawnPos = new Vector3(startCell.x, 0, startCell.y);
-            wave.spawnPeriod = spawnCooldown;
-            wave.amount = unitsAmount;
+            ref var wave = ref waveEntity.Get<WaveSpawnComponent>();
+            wave.mobData = mobData;
+            wave.spawnPeriod = waveMobs.spawnPeriod;
+            wave.amount = waveMobs.amount;
+            wave.spawnedValue = 0;
+            wave.spawnPeriodTimer = 0f;
+
+            ref var waveComponent = ref _gameStateEntity.Get<WaveComponent>();
+            waveComponent.wavesId = startWaveId;
+            waveComponent.waveIndex = 0;
+            waveComponent.mobId  = waveMobs.mobId;
+            waveComponent.mobsAmount = waveMobs.amount;
         }
 
         private void Update()

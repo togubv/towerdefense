@@ -1,15 +1,11 @@
-﻿using UnityEngine;
-
-namespace TD
+﻿namespace TD
 {
     public struct WaveComponent
     {
+        public string wavesId;
+        public int waveIndex;
         public string mobId;
-        public int amount;
-        public Vector3 spawnPos;
-        public float spawnPeriod;
-
-        public float spawnPeriodTimer;
-        public int spawnedValue;
+        public int mobsAmount;
+        public int completedMobsAmount;
     }
 }

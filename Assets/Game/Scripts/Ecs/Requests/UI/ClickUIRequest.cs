@@ -1,6 +1,4 @@
-﻿using Leopotam.Ecs;
-
-namespace TD
+﻿namespace TD
 {
     public struct ClickUIRequest
     {

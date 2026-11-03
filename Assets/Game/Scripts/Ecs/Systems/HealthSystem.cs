@@ -50,6 +50,14 @@ namespace TD
                             amount = reward.amount
                         };
                     }
+
+                    if (entity.Has<UnitComponent>())
+                    {
+                        var mobDeathEntity = _world.NewEntity();
+                        ref var mobDeath = ref mobDeathEntity.Get<MobDeathEvent>();
+                        mobDeath.modId = entity.Get<UnitComponent>().id;
+                        mobDeath.isKilled = true;
+                    }
                 }
             }
         }

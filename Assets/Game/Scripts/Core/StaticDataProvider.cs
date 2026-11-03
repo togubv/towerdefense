@@ -5,57 +5,68 @@ namespace TD
 {
     public class StaticDataProvider
     {
-        private readonly Dictionary<string, BuildingPoolData> _buildings = new ();
-        private readonly Dictionary<string, MobPoolData> _mobs = new ();
+        private Dictionary<string, BuildingPoolData> _buildings = new ();
+        private Dictionary<string, MobPoolData> _mobs = new ();
+        private Dictionary<string, WavesPoolData> _waves = new ();
 
-        public void Init()
+        public void Init()  
         {
-            InitBuildings();
-            InitMobs();
+            _buildings = LoadResources<BuildingPoolData>("Data/Buildings");
+            _mobs = LoadResources<MobPoolData>("Data/Mobs");
+            _waves = LoadResources<WavesPoolData>("Data/Waves");
         }
 
         public BuildingPoolData GetBuildingData(string id)
         {
-            if (_buildings.TryGetValue(id, out var b))
+            if (_buildings.TryGetValue(id, out var d))
             {
-                return b;
+                return d;
             }
 
-            Debug.LogError($"Data with id {id} not found!");
+            ShowError(id);
             return null;
         }
 
         public MobPoolData GetMobData(string id)
         {
-            if (_mobs.TryGetValue(id, out var m))
+            if (_mobs.TryGetValue(id, out var d))
             {
-                return m;
+                return d;
             }
 
-            Debug.LogError($"Data with id {id} not found!");
+            ShowError(id);
             return null;
         }
 
-        private void InitBuildings()
+        public WavesPoolData GetWaveData(string id)
         {
-            var buildings = Resources.LoadAll<BuildingPoolData>(
-                "Data/Buildings");
-
-            foreach (var b in buildings)
+            if (_waves.TryGetValue(id, out var d))
             {
-                _buildings.Add(b.name, b);
+                return d;
             }
+
+            ShowError(id);
+            return null;
         }
 
-        private void InitMobs()
+        private void ShowError(string id)
         {
-            var mobs = Resources.LoadAll<MobPoolData>(
-                "Data/Mobs");
+            Debug.LogError($"Data with id {id} not found!");
+        }
 
-            foreach (var m in mobs)
+        private Dictionary<string, T> LoadResources<T>(string path)
+            where T : ScriptableObject
+        {
+            var result = new Dictionary<string, T>();
+
+            var assets = Resources.LoadAll<T>(path);
+
+            foreach (var asset in assets)
             {
-                _mobs.Add(m.name, m);
+                result.Add(asset.name, asset);
             }
+
+            return result;
         }
     }
 }

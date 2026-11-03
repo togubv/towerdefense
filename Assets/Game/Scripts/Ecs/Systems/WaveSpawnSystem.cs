@@ -3,17 +3,18 @@ using UnityEngine;
 
 namespace TD
 {
-    public class WaveSystem : IEcsRunSystem
+    public class WaveSpawnSystem : IEcsRunSystem
     {
-        private readonly EcsFilter<WaveComponent> _filter;
+        private readonly EcsFilter<WaveSpawnComponent> _filter;
 
         private readonly EcsWorld _world;
-        private readonly StaticDataProvider _staticData;
+        private readonly GridManager _gridManager;
 
-        public WaveSystem(EcsWorld world, StaticDataProvider staticData)
+        public WaveSpawnSystem(EcsWorld world,
+            GridManager gridManager)
         {
             _world = world;
-            _staticData = staticData;
+            _gridManager = gridManager;
         }
 
         public void Run()
@@ -30,8 +31,9 @@ namespace TD
 
                     var requestEntity = _world.NewEntity();
                     ref var spawnRequest = ref requestEntity.Get<SpawnUnitRequest>();
-                    spawnRequest.data = _staticData.GetMobData(wave.mobId);
-                    spawnRequest.worlsPos = wave.spawnPos;
+                    spawnRequest.data = wave.mobData;
+                    spawnRequest.worlsPos = 
+                        new Vector3(_gridManager.startCell.x, 0f, _gridManager.startCell.y);
 
                     wave.spawnedValue += 1;
 
