@@ -6,6 +6,7 @@ namespace TD
     public class TriggerObserver : MonoBehaviour
     {
         public Transform muzzleTrans;
+        public SphereCollider attackCollider;
 
         private EcsWorld _world;
         private EcsEntity _entity;
@@ -14,6 +15,11 @@ namespace TD
         {
             _world = world;
             _entity = entity;
+        }
+
+        public void SetAttackRadius(float attackRadius)
+        {
+            attackCollider.radius = attackRadius;
         }
 
         private void OnTriggerEnter(Collider other)

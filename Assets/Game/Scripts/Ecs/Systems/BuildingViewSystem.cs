@@ -33,6 +33,8 @@ namespace TD
                 entity.Get<TowerAttackComponent>().muzzleTrans = view.triggerObserver.muzzleTrans;
 
                 view.triggerObserver.Init(_world, entity);
+                view.triggerObserver.SetAttackRadius(viewWaiter.poolData.attackRadius);
+                view.SetAttackRadiusVisual(viewWaiter.poolData.attackRadius);
 
                 entity.Del<BuildingViewWaiter>();
             }

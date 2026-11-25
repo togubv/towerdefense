@@ -35,6 +35,7 @@ namespace TD
                 {
                     var previewView = Object.Instantiate(buildingData.prefab);
                     previewView.SetPreviewState();
+                    previewView.SetAttackRadiusVisual(buildingData.attackRadius);
                     var previewEntity = _world.NewEntity();
                     ref var preview = ref previewEntity.Get<PlacementPreviewComponent>();
                     preview.data = buildingData;
