@@ -37,3 +37,5 @@ MonoBehaviour:
     - currency: 5
       value: 1
   _attackPerSeconds: 0.5
+  _attackRadius: 5
+  _projectileDebuffs: []

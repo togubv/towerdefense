@@ -7,5 +7,6 @@ namespace TD
         public EcsEntity target;
         public float speed;
         public int damageValue;
+        public DebuffData[] debuffs;
     }
 }

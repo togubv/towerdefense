@@ -39,7 +39,8 @@ namespace TD
                 buildingEntity.Get<TowerAttackComponent>() = new TowerAttackComponent
                 {
                     attackCooldownDuration = data.attackPerSeconds,
-                    attackCooldownTimer = 0f
+                    attackCooldownTimer = 0f,
+                    debuffs = data.projectileDebuffs
                 };
 
                 buildingEntity.Get<UnitPosition>() = new UnitPosition()

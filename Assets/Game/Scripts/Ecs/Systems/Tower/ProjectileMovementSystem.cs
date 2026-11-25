@@ -7,6 +7,13 @@ namespace TD
     {
         private readonly EcsFilter<ProjectileComponent, ProjectilePosition> _filter;
 
+        private EcsWorld _world;
+
+        public ProjectileMovementSystem(EcsWorld world)
+        {
+            _world = world;
+        }
+
         public void Run()
         {
             foreach (var i in _filter)
@@ -28,8 +35,19 @@ namespace TD
                 {
                     projectile.target.Get<DamageEvent>() = new DamageEvent
                     {
-                        value = 1f
+                        value = projectile.damageValue
                     };
+
+                    foreach (var d in projectile.debuffs)
+                    {
+                        _world.NewEntity().Replace(new AddDebuffRequest
+                        {
+                            target = projectile.target,
+                            debuffType = d.debuffType,
+                            duration = d.duration,
+                            value = d.value
+                        });
+                    }
 
                     var entity = _filter.GetEntity(i);
 

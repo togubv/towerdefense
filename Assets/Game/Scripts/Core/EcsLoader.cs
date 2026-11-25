@@ -82,6 +82,10 @@ namespace TD
 
                 .Add(new PathUpdateSystem(destinationCell))
 
+                .Add(new DebuffApplySystem(_world))
+                .Add(new DebuffDurationSystem())
+                .Add(new DebuffStatsSystem())
+
                 // UNITS
                 .Add(new UnitViewSystem(unitPrefabs, unitsParent))
                 .Add(new UnitMovementSystem(_world))
@@ -96,8 +100,8 @@ namespace TD
 
                 // //PROJECTILES
                 .Add(new ProjectileViewSystem(projectilePrefab, projectilesParent))
-                .Add(new ProjectileMovementSystem())
-                .Add(new ProjectileViewUpdateSystem())
+                .Add(new ProjectileMovementSystem(_world))
+                .Add(new ProjectileViewUpdateSystem())                
 
                 .Add(new HealthSystem(_world))
 

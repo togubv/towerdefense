@@ -41,6 +41,7 @@ namespace TD
                     target = targetComp.target,
                     speed = 10f,
                     damageValue = 1,
+                    debuffs = attack.debuffs
                 };
 
                 projectile.Get<ProjectilePosition>() = new ProjectilePosition

@@ -289,3 +289,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TD.UnitView
   animator: {fileID: 5821677657093791536}
+  meshR: {fileID: 5888821952111397374}
+  slowMaterials:
+  - {fileID: 2100000, guid: e7ea38ad3e63a02479e1c1bc6ebe7481, type: 2}

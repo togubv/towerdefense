@@ -81,7 +81,7 @@ namespace TD
                 Vector3 direction = target - position.value;
 
                 float distance = direction.magnitude;
-                float step = movement.speed * Time.deltaTime;
+                float step = movement.speed * movement.multiplierSpeed * Time.deltaTime;
 
                 if (distance <= step)
                 {

@@ -13,6 +13,8 @@ namespace TD
         [SerializeField] private BuildingUpgradeData[] _upgrades;
         [Header("Stats")]
         [SerializeField] private float _attackPerSeconds = 1f;
+        [SerializeField] private float _attackRadius = 3f;
+        [SerializeField] private DebuffData[] _projectileDebuffs;
 
         public string id => name;
         public BuildingView prefab => _prefab;
@@ -22,5 +24,8 @@ namespace TD
         public CurrencyAmount[] costs => _costs;
         public BuildingUpgradeData[] upgrades => _upgrades;
         public float attackPerSeconds => _attackPerSeconds;
+        public float attackRadius => _attackRadius;
+        public DebuffData[] projectileDebuffs => _projectileDebuffs;
+
     }
 }

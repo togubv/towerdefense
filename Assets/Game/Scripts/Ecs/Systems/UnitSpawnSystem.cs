@@ -43,6 +43,7 @@ namespace TD
 
                 movement.pathIndex = 0;
                 movement.speed = data.movespeed;
+                movement.multiplierSpeed = 1f;
 
                 ref var state = ref unitEntity.Get<UnitStateComponent>();
 

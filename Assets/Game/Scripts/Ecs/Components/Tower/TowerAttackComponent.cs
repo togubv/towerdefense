@@ -7,5 +7,6 @@ namespace TD
         public Transform muzzleTrans;
         public float attackCooldownDuration;
         public float attackCooldownTimer;
+        public DebuffData[] debuffs;
     }
 }
