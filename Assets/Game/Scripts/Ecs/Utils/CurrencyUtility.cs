@@ -9,12 +9,12 @@
         }
 
         public static bool CanPurchase(PlayerCurrencyComponent currencyComponent,
-            CurrencyAmount[] costs)
+            CurrencyAmount[] costs, int multiple = 1)
         {
-            return CanPurchase(currencyComponent.amount, costs);
+            return CanPurchase(currencyComponent.amount, costs, multiple);
         }
 
-        public static bool CanPurchase(int[] amounts, CurrencyAmount[] costs)
+        public static bool CanPurchase(int[] amounts, CurrencyAmount[] costs, int multiple = 1)
         {
             if (costs == null)
             {
@@ -31,7 +31,7 @@
                     return false;
                 }
 
-                if (amounts[index] < c.value)
+                if (amounts[index] < c.value * multiple)
                 {
                     return false;
                 }

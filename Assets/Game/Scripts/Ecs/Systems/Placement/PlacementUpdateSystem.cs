@@ -51,9 +51,10 @@ namespace TD
 
                 if (Physics.Raycast(ray, out RaycastHit hit, 100f, _layerMask))
                 {
+                    Vector3 targetPosition = hit.point;
+
                     if (hit.collider.gameObject.layer == 8)
                     {
-                        Vector3 targetPosition = hit.point;
                         targetPosition.x = Mathf.Round(targetPosition.x);
                         targetPosition.z = Mathf.Round(targetPosition.z);
 
@@ -92,6 +93,8 @@ namespace TD
                             buildRequest.worlsPos = targetPosition;
                             buildRequest.data = preview.data;
 
+                            bool disablePlacementState = true;
+
                             if (preview.data.costs != null)
                             {
                                 var playerCurrency = _playerEntity.Get<PlayerCurrencyComponent>();
@@ -101,9 +104,20 @@ namespace TD
                                     ref var changeCurrency = ref changeCurrencyEntity.Get<DecreaseCurrencyCommand>();
                                     changeCurrency.amount = preview.data.costs;
                                 }
+
+                                if (CurrencyUtility.CanPurchase(playerCurrency, preview.data.costs, 2))
+                                {
+                                    ContinuePlacement(preview.data.id);
+                                    disablePlacementState = false;
+                                }
+                            }
+                            else
+                            {
+                                ContinuePlacement(preview.data.id);
+                                disablePlacementState = false;
                             }
 
-                            StopPlacement(preview.previewTrans.gameObject);
+                            StopPlacement(preview.previewTrans.gameObject, disablePlacementState);
                             _previews.GetEntity(i).Destroy();
                             _groundClick.GetEntity(k).Destroy();
                             continue;
@@ -111,6 +125,12 @@ namespace TD
                     }
                     else if (hit.collider.gameObject.layer == 10)
                     {
+                        if (preview.previewTrans != null)
+                        {
+                            preview.previewTrans.position = targetPosition;
+                            preview.view.SetUnplaceableState(true);
+                        }
+
                         foreach (var k in _groundClick)
                         {
                             _groundClick.GetEntity(k).Destroy();
@@ -119,17 +139,14 @@ namespace TD
 
                     if (Mouse.current.rightButton.wasPressedThisFrame)
                     {
-                        StopPlacement(preview.previewTrans.gameObject);
+                        StopPlacement(preview.previewTrans.gameObject, true);
                         _previews.GetEntity(i).Destroy();
                     }
                 }
                 else
                 {
-                    Vector3 targetPosition = hit.point;
-
                     if (preview.previewTrans != null)
                     {
-                        preview.previewTrans.position = targetPosition;
                         preview.view.SetUnplaceableState(true);
                     }
 
@@ -141,10 +158,22 @@ namespace TD
             }
         }
 
-        private void StopPlacement(GameObject preview)
+        private void StopPlacement(GameObject preview, bool disablePlacementState)
         {
             Object.Destroy(preview);
-            _gameStateEntity.Get<GameStateComponent>().isPlacement = false;
+
+            if (disablePlacementState)
+            {
+                _gameStateEntity.Get<GameStateComponent>().isPlacement = false;
+            }
+        }
+
+        private void ContinuePlacement(string buildingId)
+        {
+            var continueBuildingEntity = _world.NewEntity();
+            ref var continueBuilding = ref continueBuildingEntity.Get<StartPlacementRequest>();
+            continueBuilding.buildingId = buildingId;
+            _gameStateEntity.Get<GameStateComponent>().isPlacement = true;
         }
     }
 }
