@@ -8,14 +8,17 @@ namespace TD
 
         private readonly EcsWorld _world;
         private EcsEntity _playerEntity;
+        private EcsEntity _gameStateEntity;
         private readonly StaticDataProvider _staticData;
 
         public BuildRequestSystem(EcsWorld world,
             EcsEntity playerEntity,
+            EcsEntity gameStateEntity,
             StaticDataProvider staticData)
         {
             _world = world;
             _playerEntity = playerEntity;
+            _gameStateEntity = gameStateEntity;
             _staticData = staticData;
         }
 
@@ -32,10 +35,11 @@ namespace TD
                     var requestEntity = _world.NewEntity();
                     ref var request = ref requestEntity.Get<StartPlacementRequest>();
                     request.buildingId = buildRequest.buildingId;
+                    _gameStateEntity.Get<GameStateComponent>().isPlacement = true;
                 }
                 else
                 {
-                    UnityEngine.Debug.Log("NOT ENOUGH GOLD!");
+                    UnityEngine.Debug.Log("NOT ENOUGH CURRENCY!");
                 }
 
                 _filter.GetEntity(i).Destroy();

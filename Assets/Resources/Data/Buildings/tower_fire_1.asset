@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: tower_fire_1
   m_EditorClassIdentifier: Assembly-CSharp::TD.BuildingPoolData
   _prefab: {fileID: 7872748032756291049, guid: 703ea9df0cf5a4b4d8001190c7c5d533, type: 3}
+  _projectilePrefab: {fileID: 1741365941477206836, guid: cd58c57605723124faf578aaddebc30a, type: 3}
   _title: Fire
   _description: 
   _icon: {fileID: 21300000, guid: bdabcd90e60c485459eb5e2da299f750, type: 3}

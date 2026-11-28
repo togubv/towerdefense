@@ -15,6 +15,7 @@ namespace TD
 
                 if (debuff.target.IsAlive() == false)
                 {
+                    _filter.GetEntity(i).Destroy();
                     continue;
                 }
 

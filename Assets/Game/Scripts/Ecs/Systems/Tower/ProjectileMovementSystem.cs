@@ -21,32 +21,36 @@ namespace TD
                 ref var projectile = ref _filter.Get1(i);
                 ref var position = ref _filter.Get2(i);
 
-                if (projectile.target.IsAlive() == false)
-                {
-                    _filter.GetEntity(i).Destroy();
-                    continue;
-                }
+                var targetPosition = projectile.lastPoint;
+                bool targetIsAlive = projectile.target.IsAlive();
 
-                Vector3 targetPosition = projectile.target.Get<UnitPosition>().value;
+                if (targetIsAlive)
+                {
+                    targetPosition = projectile.target.Get<UnitPosition>().value;
+                    projectile.lastPoint = targetPosition;
+                }
 
                 var distance = (targetPosition - position.value).sqrMagnitude;
 
                 if (distance < 0.1f * 0.1f)
                 {
-                    projectile.target.Get<DamageEvent>() = new DamageEvent
+                    if (targetIsAlive)
                     {
-                        value = projectile.damageValue
-                    };
-
-                    foreach (var d in projectile.debuffs)
-                    {
-                        _world.NewEntity().Replace(new AddDebuffRequest
+                        projectile.target.Get<DamageEvent>() = new DamageEvent
                         {
-                            target = projectile.target,
-                            debuffType = d.debuffType,
-                            duration = d.duration,
-                            value = d.value
-                        });
+                            value = projectile.damageValue
+                        };
+
+                        foreach (var d in projectile.debuffs)
+                        {
+                            _world.NewEntity().Replace(new AddDebuffRequest
+                            {
+                                target = projectile.target,
+                                debuffType = d.debuffType,
+                                duration = d.duration,
+                                value = d.value
+                            });
+                        }
                     }
 
                     var entity = _filter.GetEntity(i);

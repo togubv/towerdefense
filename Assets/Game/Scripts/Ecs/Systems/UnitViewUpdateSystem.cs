@@ -40,6 +40,8 @@ namespace TD
                         Object.Destroy(view.view.gameObject);
                     }
 
+                    entity.Destroy();
+
                     continue;
                 }
 

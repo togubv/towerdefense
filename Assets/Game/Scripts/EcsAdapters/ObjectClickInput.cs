@@ -12,11 +12,13 @@ namespace TD
 
         private EcsWorld _world;
         private Camera _camera;
+        private EcsEntity _gameStateEntity;
 
-        public void Init(EcsWorld world)
+        public void Init(EcsWorld world, EcsEntity gameStateEntity)
         {
             _world = world;
             _camera = Camera.main;
+            _gameStateEntity = gameStateEntity;
         }
 
         private void Update()
@@ -33,29 +35,35 @@ namespace TD
 
             if (Mouse.current.leftButton.wasPressedThisFrame)
             {
+                var gameState = _gameStateEntity.Get<GameStateComponent>();
                 Ray ray = _camera.ScreenPointToRay(Mouse.current.position.ReadValue());
 
-                var eventEntity = _world.NewEntity();
-
-                if (Physics.Raycast(ray, out RaycastHit buildingHit, 100f, _buildingLayer))
+                if (gameState.isPlacement)
                 {
-                    if (buildingHit.collider.TryGetComponent(out BuildingView buildingView))
+                    if (Physics.Raycast(ray, 100f, _groundLayer))
                     {
-                        ref var clickEvent = ref eventEntity.Get<ObjectClickedEvent>();
-                        clickEvent.view = buildingView;
-                        clickEvent.clickWorldPos = buildingView.transform.position;
-                        Debug.Log(buildingView.name);
-                        return;
+                        var eventEntity = _world.NewEntity();
+                        eventEntity.Get<GroundClickedEvent>();
                     }
                 }
-
-                ref var nullEvent = ref eventEntity.Get<ObjectClickedEvent>();
-                nullEvent.view = null;
-
-                if (Physics.Raycast(ray, out RaycastHit groundHit, 100f, _groundLayer))
+                else
                 {
-                    eventEntity.Get<GroundClickedEvent>();
-                    return;
+                    var eventEntity = _world.NewEntity();
+
+                    if (Physics.Raycast(ray, out RaycastHit buildingHit, 100f, _buildingLayer))
+                    {
+                        if (buildingHit.collider.TryGetComponent(out BuildingView buildingView))
+                        {
+                            ref var clickEvent = ref eventEntity.Get<ObjectClickedEvent>();
+                            clickEvent.view = buildingView;
+                            clickEvent.clickWorldPos = buildingView.transform.position;
+                            Debug.Log(buildingView.name);
+                            return;
+                        }
+                    }
+
+                    ref var nullEvent = ref eventEntity.Get<ObjectClickedEvent>();
+                    nullEvent.view = null;
                 }
             }
         }

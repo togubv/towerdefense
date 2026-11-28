@@ -2,8 +2,5 @@
 
 namespace TD
 {
-    public struct GroundClickedEvent
-    {
-
-    }
+    public struct GroundClickedEvent { }
 }

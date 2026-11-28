@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: tower_cloud_1
   m_EditorClassIdentifier: Assembly-CSharp::TD.BuildingPoolData
   _prefab: {fileID: 7872748032756291049, guid: 703ea9df0cf5a4b4d8001190c7c5d533, type: 3}
+  _projectilePrefab: {fileID: 88045521728570012, guid: 4da1b806ad06da141869cba3096c1f6a, type: 3}
   _title: Cloud
   _description: 
   _icon: {fileID: 21300000, guid: 2d784d8fca83dd34498b73100c88b15c, type: 3}

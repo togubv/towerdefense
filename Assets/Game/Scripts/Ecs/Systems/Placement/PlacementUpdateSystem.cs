@@ -15,15 +15,19 @@ namespace TD
 
         private readonly EcsWorld _world;
         private readonly EcsEntity _playerEntity;
+        private readonly EcsEntity _gameStateEntity;
         private readonly GridManager _gridManager;
         private Camera _mainCamera;
-        private readonly int _layerMask = (1 << 8) | (1 << 9);
+        private readonly int _layerMask = (1 << 8) | (1 << 9) | (1 << 10);
 
-        public PlacementUpdateSystem(EcsWorld world, EcsEntity playerEntity,
+        public PlacementUpdateSystem(EcsWorld world,
+            EcsEntity playerEntity,
+            EcsEntity gameStateEntity,
             GridManager gridManager)
         {
             _world = world;
             _playerEntity = playerEntity;
+            _gameStateEntity = gameStateEntity;
             _gridManager = gridManager;
         }
 
@@ -61,8 +65,10 @@ namespace TD
 
                         foreach (var k in _groundClick)
                         {
-                            var possibleBlockedCells = new HashSet<Vector2Int>(_gridManager.blockedCells);
-                            possibleBlockedCells.Add(new Vector2Int((int)targetPosition.x, (int)targetPosition.z));
+                            var possibleBlockedCells = new HashSet<Vector2Int>(_gridManager.blockedCells)
+                            {
+                                new ((int)targetPosition.x, (int)targetPosition.z)
+                            };
 
                             var path = GridPathfinder.FindPath(
                                 _gridManager.startCell,
@@ -74,19 +80,18 @@ namespace TD
 
                             if (path == null || path.Count < 1)
                             {
+                                _groundClick.GetEntity(k).Destroy();
                                 Debug.Log("CANT PLACE! (BLOCK PATH)");
-                                return;
+                                continue;
                             }
 
                             ref var groundClick = ref _groundClick.Get1(k);
 
-                            // Создаем запрос на реальную постройку здания
                             var requestEntity = _world.NewEntity();
                             ref var buildRequest = ref requestEntity.Get<BuildStructureRequest>();
                             buildRequest.worlsPos = targetPosition;
                             buildRequest.data = preview.data;
 
-                            // Тратим валюту игрока от ценника постройки 
                             if (preview.data.costs != null)
                             {
                                 var playerCurrency = _playerEntity.Get<PlayerCurrencyComponent>();
@@ -98,18 +103,23 @@ namespace TD
                                 }
                             }
 
-                            // Удаляем призрак
-                            Object.Destroy(preview.previewTrans.gameObject);
+                            StopPlacement(preview.previewTrans.gameObject);
                             _previews.GetEntity(i).Destroy();
-
+                            _groundClick.GetEntity(k).Destroy();
+                            continue;
+                        }
+                    }
+                    else if (hit.collider.gameObject.layer == 10)
+                    {
+                        foreach (var k in _groundClick)
+                        {
                             _groundClick.GetEntity(k).Destroy();
                         }
                     }
 
-                    // Отмена на ПКМ
                     if (Mouse.current.rightButton.wasPressedThisFrame)
                     {
-                        Object.Destroy(preview.previewTrans.gameObject);
+                        StopPlacement(preview.previewTrans.gameObject);
                         _previews.GetEntity(i).Destroy();
                     }
                 }
@@ -127,9 +137,14 @@ namespace TD
                     {
                         Debug.Log("CANT PLACE!");
                     }
-
                 }
             }
+        }
+
+        private void StopPlacement(GameObject preview)
+        {
+            Object.Destroy(preview);
+            _gameStateEntity.Get<GameStateComponent>().isPlacement = false;
         }
     }
 }

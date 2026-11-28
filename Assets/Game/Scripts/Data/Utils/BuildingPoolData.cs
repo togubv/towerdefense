@@ -6,6 +6,7 @@ namespace TD
     public class BuildingPoolData : ScriptableObject
     {
         [SerializeField] private BuildingView _prefab;
+        [SerializeField] private ProjectileView _projectilePrefab;
         [SerializeField] private string _title;
         [SerializeField] private string _description;
         [SerializeField] private Sprite _icon;
@@ -18,6 +19,7 @@ namespace TD
 
         public string id => name;
         public BuildingView prefab => _prefab;
+        public ProjectileView projectilePrefab => _projectilePrefab;
         public string title => _title;
         public string description => _description;
         public Sprite icon => _icon;

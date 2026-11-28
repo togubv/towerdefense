@@ -16,7 +16,7 @@ MonoBehaviour:
   _title: mob 1
   _description: 
   _icon: {fileID: 0}
-  _baseHealthValue: 5
+  _baseHealthValue: 15
   _movespeed: 3
   _rewards:
   - currency: 0

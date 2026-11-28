@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TowerFire1
       objectReference: {fileID: 0}
+    - target: {fileID: 1841250442448746443, guid: 20425e33560a85c41875d120c4b20e3e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d4d472536bf371141aa8dd67e5679b29, type: 2}
     - target: {fileID: 3173646888963401518, guid: 20425e33560a85c41875d120c4b20e3e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

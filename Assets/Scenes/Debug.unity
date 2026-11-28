@@ -6815,7 +6815,6 @@ MonoBehaviour:
   voxelsGenerator: {fileID: 763446986}
   unitPrefabs:
   - {fileID: 1551404263075148910, guid: 64ae053d8004bff43b3bbfd879c6bed3, type: 3}
-  projectilePrefab: {fileID: 88045521728570012, guid: 4da1b806ad06da141869cba3096c1f6a, type: 3}
   unitsParent: {fileID: 856398824}
   buildingsParent: {fileID: 176436625}
   projectilesParent: {fileID: 2081816784}
@@ -8330,6 +8329,55 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5657232991544693023, guid: f47352e4dab015045944b41c7d92351b, type: 3}
   m_PrefabInstance: {fileID: 1018682466}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1022709732
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1022709734}
+  - component: {fileID: 1022709733}
+  m_Layer: 0
+  m_Name: Global Volume
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1022709733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1022709732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: eb003f64db31a4e4e856d96d1beda33c, type: 2}
+--- !u!4 &1022709734
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1022709732}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5.388763, y: -7.212117, z: 12.266482}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1063301299
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10553,7 +10601,7 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 1
-  m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 1
   m_Range: 10
   m_SpotAngle: 30
@@ -11761,8 +11809,8 @@ Camera:
   m_GameObject: {fileID: 1458847481}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -11841,7 +11889,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -17227,6 +17275,7 @@ SceneRoots:
   - {fileID: 1458847484}
   - {fileID: 1065352705}
   - {fileID: 1317664082}
+  - {fileID: 1022709734}
   - {fileID: 1864355508}
   - {fileID: 289416471}
   - {fileID: 879990341}

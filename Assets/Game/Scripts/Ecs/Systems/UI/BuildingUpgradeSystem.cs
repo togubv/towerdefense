@@ -42,6 +42,8 @@ namespace TD
 
                     ref var attack = ref buildingEntity.Get<TowerAttackComponent>();
                     attack.attackCooldownDuration = upgradeRequest.upgradeData.data.attackPerSeconds;
+                    attack.projectilePrefab = upgradeRequest.upgradeData.data.projectilePrefab;
+                    attack.debuffs = upgradeRequest.upgradeData.data.projectileDebuffs;
 
                     Object.Destroy(buildingEntity.Get<BuildingViewComponent>().view.gameObject);
                     buildingEntity.Del<BuildingViewComponent>();

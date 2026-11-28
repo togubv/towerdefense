@@ -26,7 +26,9 @@ namespace TD
                     continue;
                 }
 
-                if (targetComp.target.Has<IsDeadTag>())
+                if (targetComp.target == EcsEntity.Null ||
+                    targetComp.target.IsAlive() == false ||
+                    targetComp.target.Has<IsDeadTag>())
                 {
                     entity.Del<TowerTargetComponent>();
                     continue;
@@ -34,9 +36,9 @@ namespace TD
 
                 attack.attackCooldownTimer = attack.attackCooldownDuration;
 
-                var projectile = _world.NewEntity();
+                var projectileEntity = _world.NewEntity();
 
-                projectile.Get<ProjectileComponent>() = new ProjectileComponent
+                projectileEntity.Get<ProjectileComponent>() = new ProjectileComponent
                 {
                     target = targetComp.target,
                     speed = 10f,
@@ -44,9 +46,15 @@ namespace TD
                     debuffs = attack.debuffs
                 };
 
-                projectile.Get<ProjectilePosition>() = new ProjectilePosition
+                projectileEntity.Get<ProjectilePosition>() = new ProjectilePosition
                 {
                     value = attack.muzzleTrans.position
+                };
+
+                projectileEntity.Get<ProjectileViewWaiter>() = new ProjectileViewWaiter
+                {
+                    viewPrefab = attack.projectilePrefab,
+                    spawnPos = attack.muzzleTrans.position,
                 };
             }
         }

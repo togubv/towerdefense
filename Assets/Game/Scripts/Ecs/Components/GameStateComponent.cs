@@ -6,5 +6,6 @@ namespace TD
     {
         public EcsEntity selectedBuilding;
         public bool hasSelectedBuilding;
+        public bool isPlacement;
     }
 }

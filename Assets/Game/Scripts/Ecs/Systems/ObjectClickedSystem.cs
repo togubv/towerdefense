@@ -7,10 +7,10 @@ namespace TD
         private readonly EcsFilter<ObjectClickedEvent> _filter;
         private readonly EcsFilter<BuildingComponent, BuildingViewComponent> _buildings;
 
-        private EcsWorld _world;
-        private UpgradeUIView _upgradeView;
-        private StaticDataProvider _staticData;
-        private EcsEntity _playerEntity;
+        private readonly EcsWorld _world;
+        private readonly UpgradeUIView _upgradeView;
+        private readonly StaticDataProvider _staticData;
+        private readonly EcsEntity _playerEntity;
 
         public ObjectClickedSystem(EcsWorld world,
             UpgradeUIView upgradeView,

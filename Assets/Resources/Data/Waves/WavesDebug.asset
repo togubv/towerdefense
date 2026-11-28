@@ -17,5 +17,8 @@ MonoBehaviour:
     amount: 5
     spawnPeriod: 2
   - mobId: mob_1
-    amount: 5
-    spawnPeriod: 2
+    amount: 10
+    spawnPeriod: 1
+  - mobId: mob_1
+    amount: 50
+    spawnPeriod: 1

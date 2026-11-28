@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: tower_mud_1
   m_EditorClassIdentifier: Assembly-CSharp::TD.BuildingPoolData
   _prefab: {fileID: 7872748032756291049, guid: 703ea9df0cf5a4b4d8001190c7c5d533, type: 3}
+  _projectilePrefab: {fileID: 88045521728570012, guid: 4da1b806ad06da141869cba3096c1f6a, type: 3}
   _title: Mud
   _description: 
   _icon: {fileID: 21300000, guid: 0f6dcd5fb836ab34a89f1ad64829a212, type: 3}

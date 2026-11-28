@@ -14,7 +14,6 @@ namespace TD
     {
         public VoxelsGenerator voxelsGenerator;
         public UnitView[] unitPrefabs;
-        public ProjectileView projectilePrefab;
         public Transform unitsParent;
         public Transform buildingsParent;
         public Transform projectilesParent;
@@ -54,8 +53,6 @@ namespace TD
             _world = new EcsWorld();
             _systems = new EcsSystems(_world);
 
-            objectClickInput.Init(_world);
-
             _staticData = new StaticDataProvider();
             _staticData.Init();
 
@@ -75,6 +72,8 @@ namespace TD
             InitGameState();
             InitInputReader();
             InitUI(_staticData);
+
+            objectClickInput.Init(_world, _gameStateEntity);
 
             _systems
 
@@ -99,7 +98,7 @@ namespace TD
                 .Add(new TowerAttackSystem(_world))
 
                 // //PROJECTILES
-                .Add(new ProjectileViewSystem(projectilePrefab, projectilesParent))
+                .Add(new ProjectileViewSystem(projectilesParent))
                 .Add(new ProjectileMovementSystem(_world))
                 .Add(new ProjectileViewUpdateSystem())                
 
@@ -110,9 +109,9 @@ namespace TD
                 .Add(new WaveSpawnSystem(_world, _gridManager))
                 .Add(new WavesUpdateSystem(_world, gameView, _staticData))
 
-                .Add(new BuildRequestSystem(_world, _playerEntity, _staticData))
+                .Add(new BuildRequestSystem(_world, _playerEntity, _gameStateEntity, _staticData))
                 .Add(new PlacementInitSystem(_world, _staticData))
-                .Add(new PlacementUpdateSystem(_world, _playerEntity, _gridManager))
+                .Add(new PlacementUpdateSystem(_world, _playerEntity, _gameStateEntity, _gridManager))
                 .Add(new BuildSpawnSystem(_world, _gridManager))
                 .Add(new BuildingViewSystem(_world, buildingsParent))
                 .Add(new ObjectClickedSystem(_world, upgradeView, _staticData, _playerEntity))
@@ -168,6 +167,7 @@ namespace TD
             _gameStateEntity = _world.NewEntity();
             ref var state = ref _gameStateEntity.Get<GameStateComponent>();
             state.hasSelectedBuilding = false;
+            state.isPlacement = false;
 
             _gameStateEntity.Get<WaveComponent>();
         }
