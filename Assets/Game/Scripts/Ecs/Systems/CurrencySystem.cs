@@ -10,9 +10,8 @@ namespace TD
         private readonly EcsWorld _world;
         private readonly EcsEntity _playerEntity;
 
-        public CurrencySystem(EcsWorld world, EcsEntity playerEntity)
+        public CurrencySystem(EcsEntity playerEntity)
         {
-            _world = world;
             _playerEntity = playerEntity;
         }
 

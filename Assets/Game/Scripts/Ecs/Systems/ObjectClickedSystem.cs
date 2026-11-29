@@ -10,17 +10,15 @@ namespace TD
         private readonly EcsWorld _world;
         private readonly UpgradeUIView _upgradeView;
         private readonly StaticDataProvider _staticData;
-        private readonly EcsEntity _playerEntity;
+        private readonly EcsEntity _gameStateEntity;
 
-        public ObjectClickedSystem(EcsWorld world,
-            UpgradeUIView upgradeView,
+        public ObjectClickedSystem(UpgradeUIView upgradeView,
             StaticDataProvider staticData,
-            EcsEntity playerEntity)
+            EcsEntity gameStateEntity)
         {
-            _world = world;
             _upgradeView = upgradeView;
             _staticData = staticData;
-            _playerEntity = playerEntity;
+            _gameStateEntity = gameStateEntity;
         }
 
         public void Run()
@@ -56,8 +54,8 @@ namespace TD
 
                         ref var building = ref _buildings.Get1(k);
                         var buildingData = _staticData.GetBuildingData(building.buildingId);
-                        _upgradeView.ShowUpgrades(objectClick.clickWorldPos, buildingData, view.entity);
-                        _upgradeView.UpdateBuildingsAvailables(_playerEntity.Get<PlayerCurrencyComponent>().amount);
+                        _upgradeView.ShowUpgrades(objectClick.view.transform, buildingData, view.entity);
+                        _upgradeView.UpdateBuildingsAvailables(_gameStateEntity.Get<PlayerCurrencyComponent>().amount);
                         break;
                     }
                 }

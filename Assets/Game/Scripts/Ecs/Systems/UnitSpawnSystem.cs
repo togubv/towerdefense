@@ -8,12 +8,10 @@ namespace TD
         private readonly EcsFilter<SpawnUnitRequest> _filter;
 
         private readonly EcsWorld _world;
+        private readonly GridManager _gridManager;
 
-        private GridManager _gridManager;
-
-        public UnitSpawnSystem(EcsWorld world, GridManager gridManager)
+        public UnitSpawnSystem(GridManager gridManager)
         {
-            _world = world;
             _gridManager = gridManager;
         }
 

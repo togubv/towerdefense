@@ -10,9 +10,8 @@ namespace TD
         private readonly Transform _parent;
         private readonly EcsWorld _world;
 
-        public BuildingViewSystem(EcsWorld world, Transform parent)
+        public BuildingViewSystem(Transform parent)
         {
-            _world = world;
             _parent = parent;
         }
 

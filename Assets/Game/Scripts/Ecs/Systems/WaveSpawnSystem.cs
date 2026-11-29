@@ -10,10 +10,8 @@ namespace TD
         private readonly EcsWorld _world;
         private readonly GridManager _gridManager;
 
-        public WaveSpawnSystem(EcsWorld world,
-            GridManager gridManager)
+        public WaveSpawnSystem(GridManager gridManager)
         {
-            _world = world;
             _gridManager = gridManager;
         }
 

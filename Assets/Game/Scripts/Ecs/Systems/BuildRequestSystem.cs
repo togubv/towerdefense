@@ -7,17 +7,12 @@ namespace TD
         private readonly EcsFilter<BuildRequest> _filter;
 
         private readonly EcsWorld _world;
-        private EcsEntity _playerEntity;
-        private EcsEntity _gameStateEntity;
+        private readonly EcsEntity _gameStateEntity;
         private readonly StaticDataProvider _staticData;
 
-        public BuildRequestSystem(EcsWorld world,
-            EcsEntity playerEntity,
-            EcsEntity gameStateEntity,
+        public BuildRequestSystem(EcsEntity gameStateEntity,
             StaticDataProvider staticData)
         {
-            _world = world;
-            _playerEntity = playerEntity;
             _gameStateEntity = gameStateEntity;
             _staticData = staticData;
         }
@@ -27,7 +22,7 @@ namespace TD
             foreach (var i in _filter)
             {
                 ref var buildRequest = ref _filter.Get1(i);
-                var playerCurrency = _playerEntity.Get<PlayerCurrencyComponent>();
+                var playerCurrency = _gameStateEntity.Get<PlayerCurrencyComponent>();
                 var buildingData = _staticData.GetBuildingData(buildRequest.buildingId);
 
                 if (CurrencyUtility.CanPurchase(playerCurrency,  buildingData.costs))

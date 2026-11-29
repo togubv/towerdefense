@@ -11,9 +11,8 @@ namespace TD
         private readonly EcsWorld _world;
         private readonly StaticDataProvider _staticData;
 
-        public PlacementInitSystem(EcsWorld world, StaticDataProvider staticData)
+        public PlacementInitSystem(StaticDataProvider staticData)
         {
-            _world = world;
             _staticData = staticData;
         }
 

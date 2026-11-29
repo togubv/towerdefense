@@ -13,6 +13,7 @@ namespace TD
         private EcsWorld _world;
         private RectTransform _canvasRectT;
         private Camera _cam;
+        private Transform _upgradeTargetTrans;
 
         private EcsEntity _selectedBuildingEntity;
 
@@ -28,12 +29,12 @@ namespace TD
             _canvasRectT = canvas.GetComponent<RectTransform>();
         }
 
-        public void ShowUpgrades(Vector3 worldPos,
+        public void ShowUpgrades(Transform upgradeTarget,
             BuildingPoolData building, EcsEntity upgradeBuildingEntity)
         {
             titleText.text = building.title;
-
-            var screenPos = GetScreenPosition(worldPos);
+            _upgradeTargetTrans = upgradeTarget;
+            var screenPos = GetScreenPosition(upgradeTarget.position);
             _upgradeContainer.anchoredPosition = screenPos;
             _upgradeContainer.gameObject.SetActive(true);
 
@@ -57,6 +58,7 @@ namespace TD
         {
             _selectedBuildingEntity = default;
             _upgradeContainer.gameObject.SetActive(false);
+            _upgradeTargetTrans = null;
         }
 
         public void UpdateBuildingsAvailables(int[] amounts)
@@ -73,6 +75,11 @@ namespace TD
             ref var upgradeRequest = ref requestEntity.Get<BuildingUpgradeRequest>();
             upgradeRequest.buildingEntity = _selectedBuildingEntity;
             upgradeRequest.upgradeData = upgradeData;
+        }
+
+        private void Update()
+        {
+            MoveUpgradeContainer();
         }
 
         private void OnEnable()
@@ -99,6 +106,17 @@ namespace TD
             {
                 b.EventClick -= UpgradeBuildingClickHandler;
             }
+        }
+
+        private void MoveUpgradeContainer()
+        {
+            if (_upgradeTargetTrans == null)
+            {
+                return;
+            }
+
+            var screenPos = GetScreenPosition(_upgradeTargetTrans.position);
+            _upgradeContainer.anchoredPosition = screenPos;
         }
 
         private Vector2 GetScreenPosition(Vector3 worldPos)

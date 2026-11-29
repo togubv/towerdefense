@@ -56,7 +56,6 @@ namespace TD
                         {
                             ref var clickEvent = ref eventEntity.Get<ObjectClickedEvent>();
                             clickEvent.view = buildingView;
-                            clickEvent.clickWorldPos = buildingView.transform.position;
                             Debug.Log(buildingView.name);
                             return;
                         }

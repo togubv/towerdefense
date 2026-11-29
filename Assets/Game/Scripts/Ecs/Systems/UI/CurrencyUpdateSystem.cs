@@ -9,14 +9,14 @@ namespace TD
         private readonly GameUIView _view;
         private readonly BuildUIView _buildView;
         private readonly UpgradeUIView _upgradeView;
-        private readonly EcsEntity _playerEntity;
+        private readonly EcsEntity _gameStateEntity;
 
-        public CurrencyUpdateSystem(EcsEntity playerEntity,
+        public CurrencyUpdateSystem(EcsEntity gameStateEntity,
             GameUIView view,
             BuildUIView buildView,
             UpgradeUIView upgradeView)
         {
-            _playerEntity = playerEntity;
+            _gameStateEntity = gameStateEntity;
             _view = view;
             _buildView = buildView;
             _upgradeView = upgradeView;
@@ -27,7 +27,7 @@ namespace TD
             foreach (var i in _filter)
             {
                 ref var changed = ref _filter.Get1(i);
-                var playerCurrency = _playerEntity.Get<PlayerCurrencyComponent>();
+                var playerCurrency = _gameStateEntity.Get<PlayerCurrencyComponent>();
 
                 _view.SetCurrencyValue(changed.currency, changed.value);
                 _buildView.UpdateBuildingsAvailables(playerCurrency.amount);

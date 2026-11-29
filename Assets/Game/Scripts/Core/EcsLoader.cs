@@ -42,7 +42,6 @@ namespace TD
         private EcsSystems _systems;
         private StaticDataProvider _staticData;
 
-        private EcsEntity _playerEntity;
         private EcsEntity _gameStateEntity;
         private EcsEntity _cameraEntity;
 
@@ -68,7 +67,6 @@ namespace TD
             EcsSystemsObserver.Create(_systems);
 #endif
 
-            InitPlayer();
             InitGameState();
             InitInputReader();
             InitUI(_staticData);
@@ -77,17 +75,17 @@ namespace TD
 
             _systems
 
-                .Add(new UnitSpawnSystem(_world, _gridManager))
+                .Add(new UnitSpawnSystem(_gridManager))
 
                 .Add(new PathUpdateSystem(destinationCell))
 
-                .Add(new DebuffApplySystem(_world))
+                .Add(new DebuffApplySystem())
                 .Add(new DebuffDurationSystem())
                 .Add(new DebuffStatsSystem())
 
                 // UNITS
                 .Add(new UnitViewSystem(unitPrefabs, unitsParent))
-                .Add(new UnitMovementSystem(_world))
+                .Add(new UnitMovementSystem())
                 .Add(new UnitViewUpdateSystem(barsView))
                 .Add(new UnitAnimationSystem())
 
@@ -95,35 +93,35 @@ namespace TD
                 .Add(new TowerTargetsInRadiusUpdateSystem())
                 .Add(new TowerSearchTargetSystem())
                 .Add(new TowerAttackCooldownSystem())
-                .Add(new TowerAttackSystem(_world))
+                .Add(new TowerAttackSystem())
 
                 // //PROJECTILES
                 .Add(new ProjectileViewSystem(projectilesParent))
-                .Add(new ProjectileMovementSystem(_world))
+                .Add(new ProjectileMovementSystem())
                 .Add(new ProjectileViewUpdateSystem())                
 
-                .Add(new HealthSystem(_world))
+                .Add(new HealthSystem())
 
                 // GAME
-                .Add(new CurrencySystem(_world, _playerEntity))
-                .Add(new WaveSpawnSystem(_world, _gridManager))
-                .Add(new WavesUpdateSystem(_world, gameView, _staticData))
+                .Add(new CurrencySystem(_gameStateEntity))
+                .Add(new WaveSpawnSystem(_gridManager))
+                .Add(new WavesUpdateSystem(gameView, _staticData))
 
-                .Add(new BuildRequestSystem(_world, _playerEntity, _gameStateEntity, _staticData))
-                .Add(new PlacementInitSystem(_world, _staticData))
-                .Add(new PlacementUpdateSystem(_world, _playerEntity, _gameStateEntity, _gridManager))
-                .Add(new BuildSpawnSystem(_world, _gridManager))
-                .Add(new BuildingViewSystem(_world, buildingsParent))
-                .Add(new ObjectClickedSystem(_world, upgradeView, _staticData, _playerEntity))
-                .Add(new BuildingUpgradeSystem(_world, _playerEntity))
+                .Add(new BuildRequestSystem(_gameStateEntity, _staticData))
+                .Add(new PlacementInitSystem(_staticData))
+                .Add(new PlacementUpdateSystem(_gameStateEntity, _gridManager))
+                .Add(new BuildSpawnSystem(_gridManager))
+                .Add(new BuildingViewSystem(buildingsParent))
+                .Add(new ObjectClickedSystem(upgradeView, _staticData, _gameStateEntity))
+                .Add(new BuildingUpgradeSystem(_gameStateEntity))
                 .Add(new BuildingSelectionSystem(_gameStateEntity))
                 .Add(new CameraMovementSystem())
 
                 // UI
-                .Add(new InputProcessingUISystem(_world))
+                .Add(new InputProcessingUISystem())
                 .Add(new HealthBarUpdateSystem(barsView))
-                .Add(new CurrencyUpdateSystem(_playerEntity, gameView,
-                buildView, upgradeView))
+                .Add(new CurrencyUpdateSystem(_gameStateEntity, gameView,
+                    buildView, upgradeView))
                 ;
 
             _systems.Init();
@@ -151,23 +149,19 @@ namespace TD
             buildView.InitSlots(baseBuildings.ToArray());
         }
 
-        private void InitPlayer()
+        private void InitGameState()
         {
-            _playerEntity = _world.NewEntity();
+            _gameStateEntity = _world.NewEntity();
 
-            _playerEntity.Get<PlayerCurrencyComponent>() =
+            ref var state = ref _gameStateEntity.Get<GameStateComponent>();
+            state.hasSelectedBuilding = false;
+            state.isPlacement = false;
+
+            _gameStateEntity.Get<PlayerCurrencyComponent>() =
                 new PlayerCurrencyComponent
                 {
                     amount = new int[(int)CurrencyType.Count]
                 };
-        }
-
-        private void InitGameState()
-        {
-            _gameStateEntity = _world.NewEntity();
-            ref var state = ref _gameStateEntity.Get<GameStateComponent>();
-            state.hasSelectedBuilding = false;
-            state.isPlacement = false;
 
             _gameStateEntity.Get<WaveComponent>();
         }

@@ -8,11 +8,6 @@ namespace TD
 
         private readonly EcsWorld _world;
 
-        public InputProcessingUISystem(EcsWorld world)
-        {
-            _world = world;
-        }
-
         public void Run()
         {
             foreach (var i in _filter)

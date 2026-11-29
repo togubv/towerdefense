@@ -7,12 +7,7 @@ namespace TD
     {
         private readonly EcsFilter<ProjectileComponent, ProjectilePosition> _filter;
 
-        private EcsWorld _world;
-
-        public ProjectileMovementSystem(EcsWorld world)
-        {
-            _world = world;
-        }
+        private readonly EcsWorld _world;
 
         public void Run()
         {

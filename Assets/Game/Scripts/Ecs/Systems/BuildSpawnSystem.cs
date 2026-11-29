@@ -11,9 +11,8 @@ namespace TD
         private readonly EcsWorld _world;
         private readonly GridManager _gridManager;
 
-        public BuildSpawnSystem(EcsWorld world, GridManager gridManager)
+        public BuildSpawnSystem(GridManager gridManager)
         {
-            _world = world;
             _gridManager = gridManager;
         }
 

@@ -10,11 +10,6 @@ namespace TD
 
         private readonly EcsWorld _world;
 
-        public UnitMovementSystem(EcsWorld world)
-        {
-            _world = world;
-        }
-
         public void Run()
         {
             foreach (var i in _filter)

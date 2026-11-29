@@ -8,15 +8,13 @@ namespace TD
         private readonly EcsFilter<WaveComponent> _wave;
         private readonly EcsFilter<StartNextWaveRequest> _nextWave;
 
-        private EcsWorld _world;
-        private GameUIView _gameView;
-        private StaticDataProvider _staticData;
+        private readonly EcsWorld _world;
+        private readonly GameUIView _gameView;
+        private readonly StaticDataProvider _staticData;
 
-        public WavesUpdateSystem(EcsWorld world,
-            GameUIView gameView,
+        public WavesUpdateSystem(GameUIView gameView,
             StaticDataProvider staticData)
         {
-            _world = world;
             _gameView = gameView;
             _staticData = staticData;
         }

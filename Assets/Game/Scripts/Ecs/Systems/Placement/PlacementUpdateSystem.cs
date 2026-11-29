@@ -14,19 +14,14 @@ namespace TD
         private readonly EcsFilter<GroundClickedEvent> _groundClick;
 
         private readonly EcsWorld _world;
-        private readonly EcsEntity _playerEntity;
         private readonly EcsEntity _gameStateEntity;
         private readonly GridManager _gridManager;
         private Camera _mainCamera;
         private readonly int _layerMask = (1 << 8) | (1 << 9) | (1 << 10);
 
-        public PlacementUpdateSystem(EcsWorld world,
-            EcsEntity playerEntity,
-            EcsEntity gameStateEntity,
+        public PlacementUpdateSystem(EcsEntity gameStateEntity,
             GridManager gridManager)
         {
-            _world = world;
-            _playerEntity = playerEntity;
             _gameStateEntity = gameStateEntity;
             _gridManager = gridManager;
         }
@@ -97,7 +92,7 @@ namespace TD
 
                             if (preview.data.costs != null)
                             {
-                                var playerCurrency = _playerEntity.Get<PlayerCurrencyComponent>();
+                                var playerCurrency = _gameStateEntity.Get<PlayerCurrencyComponent>();
                                 if (CurrencyUtility.CanPurchase(playerCurrency, preview.data.costs))
                                 {
                                     var changeCurrencyEntity = _world.NewEntity();

@@ -8,13 +8,12 @@ namespace TD
         private readonly EcsFilter<BuildingUpgradeRequest> _filter;
 
         private readonly EcsWorld _world;
-        private EcsEntity _playerEntity;
+        private readonly EcsEntity _gameStateEntity;
 
 
-        public BuildingUpgradeSystem(EcsWorld world, EcsEntity playerEntity)
+        public BuildingUpgradeSystem(EcsEntity gameStateEntity)
         {
-            _world = world;
-            _playerEntity = playerEntity;
+            _gameStateEntity = gameStateEntity;
         }
 
         public void Run()
@@ -25,7 +24,7 @@ namespace TD
                 var buildingEntity = upgradeRequest.buildingEntity;
 
                 var cost = upgradeRequest.upgradeData.costs;
-                ref var currency = ref _playerEntity.Get<PlayerCurrencyComponent>();
+                ref var currency = ref _gameStateEntity.Get<PlayerCurrencyComponent>();
 
                 bool canPurchase = CurrencyUtility.CanPurchase(currency, cost);
 

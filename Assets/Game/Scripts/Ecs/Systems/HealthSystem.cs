@@ -7,12 +7,7 @@ namespace TD
     {
         private readonly EcsFilter<UnitHealthComponent, DamageEvent>.Exclude<IsDeadTag> _filter;
 
-        private EcsWorld _world;
-
-        public HealthSystem(EcsWorld world)
-        {
-            _world = world;
-        }
+        private readonly EcsWorld _world;
 
         public void Run()
         {
