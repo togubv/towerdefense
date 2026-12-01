@@ -22,7 +22,8 @@ MonoBehaviour:
     value: 1
   _upgrades: []
   _attackPerSeconds: 0.5
-  _attackRadius: 5
+  _attackRange: 3
+  _attackAoeRadius: 2
   _projectileDebuffs:
   - debuffType: 1
     duration: 3

@@ -15,7 +15,8 @@ namespace TD
 
         [Header("Stats")]
         [SerializeField] private float _attackPerSeconds = 1f;
-        [SerializeField] private float _attackRadius = 3f;
+        [SerializeField] private float _attackRange = 3f;
+        [SerializeField] private float _attackAoeRadius = 0f;
         [SerializeField] private DebuffData[] _projectileDebuffs;
 
         [Header("Audio")]
@@ -31,7 +32,8 @@ namespace TD
         public BuildingUpgradeData[] upgrades => _upgrades;
 
         public float attackPerSeconds => _attackPerSeconds;
-        public float attackRadius => _attackRadius;
+        public float attackRange => _attackRange;
+        public float attackAoeRadius => _attackAoeRadius;
         public DebuffData[] projectileDebuffs => _projectileDebuffs;
 
         public string[] shootSounds => _shootSounds;

@@ -38,6 +38,7 @@ namespace TD
                     target = targetComp.target,
                     speed = 10f,
                     damageValue = 1,
+                    damageAoeRadius = attack.attackAoeRadius,
                     debuffs = attack.debuffs
                 };
 

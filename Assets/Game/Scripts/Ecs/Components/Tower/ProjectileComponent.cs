@@ -9,6 +9,7 @@ namespace TD
         public Vector3 lastPoint;
         public float speed;
         public int damageValue;
+        public float damageAoeRadius;
         public DebuffData[] debuffs;
     }
 }

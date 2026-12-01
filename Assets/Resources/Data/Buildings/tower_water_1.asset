@@ -37,8 +37,9 @@ MonoBehaviour:
     costs:
     - currency: 5
       value: 1
-  _attackPerSeconds: 0.5
-  _attackRadius: 5
+  _attackPerSeconds: 1
+  _attackRange: 3
+  _attackAoeRadius: 0
   _projectileDebuffs:
   - debuffType: 1
     duration: 3

@@ -1,4 +1,5 @@
-﻿using Leopotam.Ecs;
+﻿using System.Collections.Generic;
+using Leopotam.Ecs;
 using UnityEngine;
 
 namespace TD
@@ -8,6 +9,14 @@ namespace TD
         private readonly EcsFilter<ProjectileComponent, ProjectilePosition> _filter;
 
         private readonly EcsWorld _world;
+        private readonly SpatialGrid _spatialGrid;
+
+        private readonly List<EcsEntity> _results = new();
+
+        public ProjectileMovementSystem(SpatialGrid spatialGrid)
+        {
+            _spatialGrid = spatialGrid;
+        }
 
         public void Run()
         {
@@ -31,20 +40,40 @@ namespace TD
                 {
                     if (targetIsAlive)
                     {
-                        projectile.target.Get<DamageEvent>() = new DamageEvent
+                        if (projectile.damageAoeRadius > 0f)
                         {
-                            value = projectile.damageValue
-                        };
+                            _spatialGrid.GetEntitiesInRadius(
+                                projectile.lastPoint,
+                                projectile.damageAoeRadius,
+                                _results);
 
-                        foreach (var d in projectile.debuffs)
-                        {
-                            _world.NewEntity().Replace(new AddDebuffRequest
+                            float radiusSqr = projectile.damageAoeRadius * 
+                                projectile.damageAoeRadius;
+
+                            for (int j = 0; j < _results.Count; j++)
                             {
-                                target = projectile.target,
-                                debuffType = d.debuffType,
-                                duration = d.duration,
-                                value = d.value
-                            });
+                                EcsEntity target = _results[j];
+
+                                if (target.IsAlive() == false)
+                                {
+                                    continue;
+                                }
+
+                                ref var targetPos = ref target.Get<UnitPosition>();
+
+                                if ((targetPos.value - position.value).sqrMagnitude > radiusSqr)
+                                {
+                                    continue;
+                                }
+
+                                DamageTarget(target, projectile.damageValue);
+                                AddDebuffsToTarget(target, projectile.debuffs);
+                            }
+                        }
+                        else
+                        {
+                            DamageTarget(projectile.target, projectile.damageValue);
+                            AddDebuffsToTarget(projectile.target, projectile.debuffs);
                         }
                     }
 
@@ -69,6 +98,28 @@ namespace TD
                     targetPosition,
                     projectile.speed * Time.deltaTime
                 );
+            }
+        }
+
+        private void DamageTarget(EcsEntity target, float damageValue)
+        {
+            target.Get<DamageEvent>() = new DamageEvent
+            {
+                value = damageValue
+            };
+        }
+
+        private void AddDebuffsToTarget(EcsEntity projectileTarget, DebuffData[] debuffs)
+        {
+            foreach (var d in debuffs)
+            {
+                _world.NewEntity().Replace(new AddDebuffRequest
+                {
+                    target = projectileTarget,
+                    debuffType = d.debuffType,
+                    duration = d.duration,
+                    value = d.value
+                });
             }
         }
     }

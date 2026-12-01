@@ -47,6 +47,7 @@ namespace TD
         private EcsEntity _cameraEntity;
 
         private GridManager _gridManager;
+        private SpatialGrid _spatialGrid;
 
         private void Start()
         {
@@ -63,6 +64,8 @@ namespace TD
                 startCell,
                 destinationCell);
 
+            _spatialGrid = new SpatialGrid(1f);
+
 #if UNITY_EDITOR
             EcsWorldObserver.Create(_world);
             EcsSystemsObserver.Create(_systems);
@@ -76,9 +79,10 @@ namespace TD
 
             _systems
 
-                .Add(new UnitSpawnSystem(_gridManager))
+                .Add(new UnitSpawnSystem(_gridManager, _spatialGrid))
 
                 .Add(new PathUpdateSystem(destinationCell))
+                .Add(new SpatialGridUpdateSystem(_spatialGrid))
 
                 .Add(new DebuffApplySystem())
                 .Add(new DebuffDurationSystem())
@@ -98,7 +102,7 @@ namespace TD
 
                 // //PROJECTILES
                 .Add(new ProjectileViewSystem(projectilesParent))
-                .Add(new ProjectileMovementSystem())
+                .Add(new ProjectileMovementSystem(_spatialGrid))
                 .Add(new ProjectileViewUpdateSystem())                
 
                 .Add(new HealthSystem())

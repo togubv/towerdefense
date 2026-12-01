@@ -9,10 +9,13 @@ namespace TD
 
         private readonly EcsWorld _world;
         private readonly GridManager _gridManager;
+        private readonly SpatialGrid _spatialGrid;
 
-        public UnitSpawnSystem(GridManager gridManager)
+        public UnitSpawnSystem(GridManager gridManager,
+            SpatialGrid spatialGrid)
         {
             _gridManager = gridManager;
+            _spatialGrid = spatialGrid;
         }
 
         public void Run()
@@ -57,6 +60,13 @@ namespace TD
                 {
                     amount = data.rewards
                 };
+
+                unitEntity.Replace(new SpatialGridComponent
+                {
+                    currentCell = pos
+                });
+
+                _spatialGrid.Add(pos, unitEntity);
 
                 _filter.GetEntity(i).Destroy();
             }

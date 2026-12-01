@@ -39,6 +39,7 @@ namespace TD
                 {
                     attackCooldownDuration = data.attackPerSeconds,
                     attackCooldownTimer = 0f,
+                    attackAoeRadius = data.attackRange,
                     debuffs = data.projectileDebuffs,
                     projectilePrefab = data.projectilePrefab,
                     shootSounds = data.shootSounds
