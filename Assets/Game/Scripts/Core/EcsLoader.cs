@@ -30,6 +30,7 @@ namespace TD
         [Header("Managers")]
         public ObjectClickInput objectClickInput;
         public InputReader inputReader;
+        public SoundManager soundManager;
 
         [Header("UI")]
         public Canvas canvas;
@@ -122,6 +123,8 @@ namespace TD
                 .Add(new HealthBarUpdateSystem(barsView))
                 .Add(new CurrencyUpdateSystem(_gameStateEntity, gameView,
                     buildView, upgradeView))
+
+                .Add(new AudioSystem(soundManager))
                 ;
 
             _systems.Init();

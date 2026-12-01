@@ -8,6 +8,7 @@ namespace TD
         public float attackCooldownDuration;
         public float attackCooldownTimer;
         public ProjectileView projectilePrefab;
+        public string[] shootSounds;
         public DebuffData[] debuffs;
     }
 }

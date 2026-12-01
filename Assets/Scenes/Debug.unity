@@ -6793,6 +6793,7 @@ GameObject:
   - component: {fileID: 879990340}
   - component: {fileID: 879990342}
   - component: {fileID: 879990343}
+  - component: {fileID: 879990344}
   m_Layer: 0
   m_Name: Game
   m_TagString: Untagged
@@ -6837,6 +6838,7 @@ MonoBehaviour:
     value: 2
   objectClickInput: {fileID: 879990342}
   inputReader: {fileID: 879990343}
+  soundManager: {fileID: 879990344}
   canvas: {fileID: 289416470}
   barsView: {fileID: 1183726114}
   gameView: {fileID: 3185485963260622330}
@@ -6887,6 +6889,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c41154940dcd214d883e51ba3a435c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TD.InputReader
+--- !u!114 &879990344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 879990339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7692d5efbf199c24392d8e3ed118217d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TD.SoundManager
+  _library: {fileID: 11400000, guid: f9f555cdfdaf0084db3f033d400104f3, type: 2}
+  _audioSourcePrefab: {fileID: 292435305643363858, guid: 630b475012469b842af29ad0819a1dca, type: 3}
+  disabled: 1
 --- !u!1001 &882039832
 PrefabInstance:
   m_ObjectHideFlags: 0

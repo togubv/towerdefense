@@ -40,7 +40,9 @@ namespace TD
                     attackCooldownDuration = data.attackPerSeconds,
                     attackCooldownTimer = 0f,
                     debuffs = data.projectileDebuffs,
-                    projectilePrefab = data.projectilePrefab
+                    projectilePrefab = data.projectilePrefab,
+                    shootSounds = data.shootSounds
+
                 };
 
                 buildingEntity.Get<UnitPosition>() = new UnitPosition()

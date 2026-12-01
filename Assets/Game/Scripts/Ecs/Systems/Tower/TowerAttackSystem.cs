@@ -51,6 +51,11 @@ namespace TD
                     viewPrefab = attack.projectilePrefab,
                     spawnPos = attack.muzzleTrans.position,
                 };
+
+                var shootSoundEntity = _world.NewEntity();
+                ref var shootSound = ref shootSoundEntity.Get<AudioEventComponent>();
+                shootSound.ids = attack.shootSounds;
+                shootSound.position = attack.muzzleTrans.position;
             }
         }
     }

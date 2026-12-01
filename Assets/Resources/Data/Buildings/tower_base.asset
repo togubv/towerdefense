@@ -30,3 +30,5 @@ MonoBehaviour:
   _attackPerSeconds: 1
   _attackRadius: 3
   _projectileDebuffs: []
+  _shootSounds:
+  - TowerShoot

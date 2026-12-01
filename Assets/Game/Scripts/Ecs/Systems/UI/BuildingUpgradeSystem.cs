@@ -43,6 +43,7 @@ namespace TD
                     attack.attackCooldownDuration = upgradeRequest.upgradeData.data.attackPerSeconds;
                     attack.projectilePrefab = upgradeRequest.upgradeData.data.projectilePrefab;
                     attack.debuffs = upgradeRequest.upgradeData.data.projectileDebuffs;
+                    attack.shootSounds = upgradeRequest.upgradeData.data.shootSounds;
 
                     Object.Destroy(buildingEntity.Get<BuildingViewComponent>().view.gameObject);
                     buildingEntity.Del<BuildingViewComponent>();
