@@ -55,6 +55,8 @@ namespace TD
             pathUpdated.blockedCells = blockedCells;
             pathUpdated.width = cellsWidth;
             pathUpdated.height = cellsHeight;
+            pathUpdated.start = startCell;
+            pathUpdated.destination = destinationCell;
         }
     }
 }

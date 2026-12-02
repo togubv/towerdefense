@@ -14,10 +14,12 @@ namespace TD
     {
         public VoxelsGenerator voxelsGenerator;
         public UnitView[] unitPrefabs;
+        public GameObject pathGhostPrefab;
         public Transform unitsParent;
         public Transform buildingsParent;
         public Transform projectilesParent;
         public Transform cameraTrans;
+        public Transform pathGhostsParent;
         public CinemachineOrbitalFollow cinemachineOrbital;
         public float cameraSpeed = 10f;
         public float cameraRotateSpeed = 90f;
@@ -82,7 +84,7 @@ namespace TD
 
                 .Add(new UnitSpawnSystem(_gridManager, _spatialGrid))
 
-                .Add(new PathUpdateSystem(destinationCell))
+                .Add(new PathUpdateSystem(_gameStateEntity))
                 .Add(new SpatialGridUpdateSystem(_spatialGrid))
 
                 .Add(new DebuffApplySystem())
@@ -175,6 +177,13 @@ namespace TD
                 };
 
             _gameStateEntity.Get<WaveComponent>();
+
+            _gameStateEntity.Get<LevelPathGhostComponent>() = new LevelPathGhostComponent
+            {
+                ghostPrefab = pathGhostPrefab,
+                ghostsParent = pathGhostsParent,
+                ghosts = new List<GameObject>()
+            };
         }
 
         private void InitInputReader()

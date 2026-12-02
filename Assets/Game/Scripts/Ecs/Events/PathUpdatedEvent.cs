@@ -8,5 +8,7 @@ namespace TD
         public HashSet<Vector2Int> blockedCells;
         public int width;
         public int height;
+        public Vector2Int start;
+        public Vector2Int destination;
     }
 }

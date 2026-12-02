@@ -1,4 +1,5 @@
-﻿using Leopotam.Ecs;
+﻿using System.Collections.Generic;
+using Leopotam.Ecs;
 using UnityEngine;
 
 namespace TD
@@ -8,11 +9,11 @@ namespace TD
         private readonly EcsFilter<PathUpdatedEvent> _pathUpdate;
         private readonly EcsFilter<UnitMovement, UnitPosition> _units;
 
-        private Vector2Int _destination;
+        private EcsEntity _gameStateEntity;
 
-        public PathUpdateSystem(Vector2Int destination)
+        public PathUpdateSystem(EcsEntity gameStateEntity)
         {
-            _destination = destination;
+            _gameStateEntity = gameStateEntity;
         }
 
         public void Run()
@@ -20,6 +21,15 @@ namespace TD
             foreach (var i in _pathUpdate)
             {
                 var pathUpdate = _pathUpdate.Get1(i);
+                var updatedPath = GridPathfinder.FindPath(
+                    pathUpdate.start,
+                    pathUpdate.destination,
+                    pathUpdate.width,
+                    pathUpdate.height,
+                    pathUpdate.blockedCells
+                    ).ToArray();
+
+                GeneratePathGhosts(updatedPath);
 
                 foreach (var k in _units)
                 {
@@ -27,23 +37,56 @@ namespace TD
                     ref var position = ref _units.Get2(k);
                     var pos = new Vector2Int((int)position.value.x, (int)position.value.z);
 
-                    var updatedPath = GridPathfinder.FindPath(
+                    var updatedUnitPath = GridPathfinder.FindPath(
                         pos,
-                        _destination,
+                        pathUpdate.destination,
                         pathUpdate.width,
                         pathUpdate.height,
                         pathUpdate.blockedCells
                         ).ToArray();
 
-                    if (updatedPath != null && updatedPath.Length > 0)
+                    if (updatedUnitPath != null && updatedUnitPath.Length > 0)
                     {
-                        movement.path = updatedPath;
+                        movement.path = updatedUnitPath;
                         movement.pathIndex = 0;
                     }
                 }
 
                 _pathUpdate.GetEntity(i).Destroy();
             }
+        }
+
+        private void GeneratePathGhosts(Vector2Int[] path)
+        {
+            ref var levelGhosts = ref _gameStateEntity.Get<LevelPathGhostComponent>();
+
+            foreach (var lg in levelGhosts.ghosts)
+            {
+                Object.Destroy(lg);
+            }
+
+            levelGhosts.ghosts.Clear();
+
+            for (int i = 1; i < path.Length - 1; i++)
+            {
+                var spawnPon = new Vector3(path[i].x, 0f, path[i].y);
+                var direction = GetDirection(path[i], path[i + 1]);
+
+                var spawnedGhost = Object.Instantiate(levelGhosts.ghostPrefab,
+                    spawnPon, direction, levelGhosts.ghostsParent);                
+
+                levelGhosts.ghosts.Add(spawnedGhost);
+            }
+        }
+
+        private Quaternion GetDirection(Vector2Int current, Vector2Int next)
+        {
+            Vector3 direction = new Vector3(
+                next.x - current.x,
+                0,
+                next.y - current.y
+            );
+            return Quaternion.LookRotation(direction);
         }
     }
 }
