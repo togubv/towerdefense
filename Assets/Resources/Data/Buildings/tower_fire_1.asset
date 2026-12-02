@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TD.BuildingPoolData
   _prefab: {fileID: 7872748032756291049, guid: 703ea9df0cf5a4b4d8001190c7c5d533, type: 3}
   _projectilePrefab: {fileID: 1741365941477206836, guid: cd58c57605723124faf578aaddebc30a, type: 3}
+  _projectileDeathEffectPrefab: {fileID: 0}
   _title: Fire
   _description: 
   _icon: {fileID: 21300000, guid: bdabcd90e60c485459eb5e2da299f750, type: 3}
@@ -21,8 +22,14 @@ MonoBehaviour:
   - currency: 3
     value: 1
   _upgrades: []
-  _attackPerSeconds: 0.5
-  _attackRadius: 5
-  _projectileDebuffs: []
+  _attackPerSeconds: 3
+  _attackRange: 3
+  _attackAoeRadius: 0
+  _projectileDebuffs:
+  - debuffType: 2
+    targetEffectPrefab: {fileID: 8560648530970043321, guid: 12bd5bea565b22948835a086c7444406, type: 3}
+    duration: 2
+    value: 1
+    periodTime: 1
   _shootSounds:
   - TowerShoot

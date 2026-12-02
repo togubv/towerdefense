@@ -19,6 +19,9 @@ namespace TD
         private Camera _mainCamera;
         private readonly int _layerMask = (1 << 8) | (1 << 9) | (1 << 10);
 
+        private float _lastPreviewHeightValue;
+        private bool _hasLastPreviewHeightValue;
+
         public PlacementUpdateSystem(EcsEntity gameStateEntity,
             GridManager gridManager)
         {
@@ -48,8 +51,12 @@ namespace TD
                 {
                     Vector3 targetPosition = hit.point;
 
-                    if (hit.collider.gameObject.layer == 8)
+                    var layer = hit.collider.gameObject.layer;
+
+                    if (layer == 8)
                     {
+                        _lastPreviewHeightValue = targetPosition.y;
+                        _hasLastPreviewHeightValue = true;
                         targetPosition.x = Mathf.Round(targetPosition.x);
                         targetPosition.z = Mathf.Round(targetPosition.z);
 
@@ -118,18 +125,9 @@ namespace TD
                             continue;
                         }
                     }
-                    else if (hit.collider.gameObject.layer == 10)
+                    else
                     {
-                        if (preview.previewTrans != null)
-                        {
-                            preview.previewTrans.position = targetPosition;
-                            preview.view.SetUnplaceableState(true);
-                        }
-
-                        foreach (var k in _groundClick)
-                        {
-                            _groundClick.GetEntity(k).Destroy();
-                        }
+                        SetUnplaceableState(preview, targetPosition);
                     }
 
                     if (Mouse.current.rightButton.wasPressedThisFrame)
@@ -150,6 +148,27 @@ namespace TD
                         Debug.Log("CANT PLACE!");
                     }
                 }
+            }
+        }
+
+        private void SetUnplaceableState(PlacementPreviewComponent preview, Vector3 pos)
+        {
+            if (preview.previewTrans != null)
+            {
+                var newPos = pos;
+
+                if (_hasLastPreviewHeightValue)
+                {
+                    newPos = new Vector3(pos.x, _lastPreviewHeightValue, pos.z);
+                }
+
+                preview.previewTrans.position = newPos;
+                preview.view.SetUnplaceableState(true);
+            }
+
+            foreach (var k in _groundClick)
+            {
+                _groundClick.GetEntity(k).Destroy();
             }
         }
 

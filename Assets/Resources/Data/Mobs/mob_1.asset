@@ -17,7 +17,7 @@ MonoBehaviour:
   _description: 
   _icon: {fileID: 0}
   _baseHealthValue: 15
-  _movespeed: 3
+  _movespeed: 1
   _rewards:
   - currency: 0
     value: 1

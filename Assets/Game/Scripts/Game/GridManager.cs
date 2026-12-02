@@ -27,20 +27,34 @@ namespace TD
             this.destinationCell = destinationCell;
         }
 
+        public void AddBlockCells(Vector2Int[] cells)
+        {
+            foreach (var cell in cells)
+            {
+                blockedCells.Add(cell);
+            }
+
+            CallEventPathUpdate();
+        }
+
         public void AddBlockCell(Vector2Int cell)
         {
             blockedCells.Add(cell);
-
-            var eventEntity = _world.NewEntity();
-            ref var pathUpdated = ref eventEntity.Get<PathUpdatedEvent>();
-            pathUpdated.blockedCells = blockedCells;
-            pathUpdated.width = cellsWidth;
-            pathUpdated.height = cellsHeight;
+            CallEventPathUpdate();
         }
 
         public void RemoveBlockCell(Vector2Int cell)
         {
             blockedCells.Remove(cell);
+        }
+
+        private void CallEventPathUpdate()
+        {
+            var eventEntity = _world.NewEntity();
+            ref var pathUpdated = ref eventEntity.Get<PathUpdatedEvent>();
+            pathUpdated.blockedCells = blockedCells;
+            pathUpdated.width = cellsWidth;
+            pathUpdated.height = cellsHeight;
         }
     }
 }

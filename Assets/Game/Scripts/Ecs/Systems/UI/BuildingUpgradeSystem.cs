@@ -44,6 +44,7 @@ namespace TD
                     attack.projectilePrefab = upgradeRequest.upgradeData.data.projectilePrefab;
                     attack.debuffs = upgradeRequest.upgradeData.data.projectileDebuffs;
                     attack.attackAoeRadius = upgradeRequest.upgradeData.data.attackAoeRadius;
+                    attack.projectileDeathEffectPrefab = upgradeRequest.upgradeData.data.projectileDeathEffectPrefab;
                     attack.shootSounds = upgradeRequest.upgradeData.data.shootSounds;
 
                     Object.Destroy(buildingEntity.Get<BuildingViewComponent>().view.gameObject);

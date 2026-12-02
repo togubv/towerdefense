@@ -31,6 +31,7 @@ namespace TD
         public ObjectClickInput objectClickInput;
         public InputReader inputReader;
         public SoundManager soundManager;
+        public LevelGenerator levelGenerator;
 
         [Header("UI")]
         public Canvas canvas;
@@ -62,7 +63,7 @@ namespace TD
                 voxelsGenerator.matrixSize.x,
                 voxelsGenerator.matrixSize.y,
                 startCell,
-                destinationCell);
+                destinationCell);            
 
             _spatialGrid = new SpatialGrid(1f);
 
@@ -122,6 +123,8 @@ namespace TD
                 .Add(new BuildingSelectionSystem(_gameStateEntity))
                 .Add(new CameraMovementSystem())
 
+                .Add(new EffectSpawnSystem())
+
                 // UI
                 .Add(new InputProcessingUISystem())
                 .Add(new HealthBarUpdateSystem(barsView))
@@ -133,6 +136,7 @@ namespace TD
 
             _systems.Init();
 
+            _gridManager.AddBlockCells(levelGenerator.blockedCells.ToArray());
             AddDebugCurrencies();
             AddLevelLives(30);
             StartWave();

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TD.BuildingPoolData
   _prefab: {fileID: 8735001309376447420, guid: 20425e33560a85c41875d120c4b20e3e, type: 3}
   _projectilePrefab: {fileID: 88045521728570012, guid: 4da1b806ad06da141869cba3096c1f6a, type: 3}
+  _projectileDeathEffectPrefab: {fileID: 0}
   _title: Base
   _description: 
   _icon: {fileID: 21300000, guid: 1d81096d5955f4f47b9b5503eff37a63, type: 3}
@@ -28,7 +29,11 @@ MonoBehaviour:
     - currency: 2
       value: 1
   _attackPerSeconds: 1
-  _attackRadius: 3
-  _projectileDebuffs: []
+  _attackRange: 3
+  _attackAoeRadius: 0
+  _projectileDebuffs:
+  - debuffType: 0
+    duration: 0
+    value: 0
   _shootSounds:
   - TowerShoot

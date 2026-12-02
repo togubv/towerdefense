@@ -10,6 +10,7 @@ namespace TD
         public float speed;
         public int damageValue;
         public float damageAoeRadius;
+        public ParticleSystem effectPrefab;
         public DebuffData[] debuffs;
     }
 }

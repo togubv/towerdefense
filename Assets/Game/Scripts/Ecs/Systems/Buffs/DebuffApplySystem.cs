@@ -1,4 +1,5 @@
 ﻿using Leopotam.Ecs;
+using UnityEngine;
 
 namespace TD
 {
@@ -37,9 +38,18 @@ namespace TD
                 {
                     debuff.remainingTime = request.duration;
                     debuff.value = request.value;
+                    debuff.periodTime = request.periodTime;
+
+                    if (debuff.periodTime > 0f)
+                    {
+                        debuff.remainingPeriodTimer = debuff.periodTime;
+                    }
+
                     return;
                 }
             }
+
+            ParticleSystem debuffEffect = null;
 
             if (request.target.Has<UnitViewComponent>())
             {
@@ -47,7 +57,19 @@ namespace TD
 
                 if (view.view != null)
                 {
-                    view.view.ToggleSlowEffect(true);
+                    switch (request.debuffType)
+                    {
+                        case DebuffType.Slow:
+                            view.view.ToggleSlowEffect(true);
+                            break;
+
+                        case DebuffType.Burn:
+                            if (request.targetEffectPrefab != null)
+                            {
+                                debuffEffect = Object.Instantiate(request.targetEffectPrefab, view.trans);
+                            }
+                            break;
+                    }
                 }
             }
 
@@ -57,7 +79,9 @@ namespace TD
             {
                 target = request.target,
                 type = request.debuffType,
+                targetEffect = debuffEffect,
                 remainingTime = request.duration,
+                periodTime = request.periodTime,
                 value = request.value
             });
         }

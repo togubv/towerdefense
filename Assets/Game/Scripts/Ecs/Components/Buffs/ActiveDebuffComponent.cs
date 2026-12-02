@@ -1,4 +1,5 @@
 ﻿using Leopotam.Ecs;
+using UnityEngine;
 
 namespace TD
 {
@@ -6,7 +7,10 @@ namespace TD
     {
         public EcsEntity target;
         public DebuffType type;
+        public ParticleSystem targetEffect;
         public float remainingTime;
         public float value;
+        public float periodTime;
+        public float remainingPeriodTimer;
     }
 }

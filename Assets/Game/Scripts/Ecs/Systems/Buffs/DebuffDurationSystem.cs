@@ -21,6 +21,21 @@ namespace TD
 
                 debuff.remainingTime -= Time.deltaTime;
 
+                if (debuff.periodTime > 0f)
+                {
+                    debuff.remainingPeriodTimer -= Time.deltaTime;
+
+                    if (debuff.remainingPeriodTimer <= 0f)
+                    {
+                        debuff.target.Get<DamageEvent>() = new DamageEvent
+                        {
+                            value = debuff.value
+                        };
+
+                        debuff.remainingPeriodTimer = debuff.periodTime;
+                    }
+                }
+
                 if (debuff.remainingTime <= 0f)
                 {
                     debuff.target.Get<DebuffChangedEvent>();
@@ -31,7 +46,19 @@ namespace TD
 
                         if (view.view != null)
                         {
-                            view.view.ToggleSlowEffect(false);
+                            switch (debuff.type)
+                            {
+                                case DebuffType.Slow:
+                                    view.view.ToggleSlowEffect(false);
+                                    break;
+
+                                case DebuffType.Burn:
+                                    if (debuff.targetEffect != null)
+                                    {
+                                        Object.Destroy(debuff.targetEffect.gameObject);
+                                    }
+                                    break;
+                            }
                         }
                     }
 

@@ -39,6 +39,7 @@ namespace TD
                     speed = 10f,
                     damageValue = 1,
                     damageAoeRadius = attack.attackAoeRadius,
+                    effectPrefab = attack.projectileDeathEffectPrefab,
                     debuffs = attack.debuffs
                 };
 

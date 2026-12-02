@@ -89,6 +89,15 @@ namespace TD
                         }
                     }
 
+                    if (projectile.effectPrefab != null)
+                    {
+                        _world.NewEntity().Get<SpawnEffectRequest>() = new SpawnEffectRequest
+                        {
+                            effectPrefab = projectile.effectPrefab,
+                            worldPos = projectile.lastPoint
+                        };
+                    }
+
                     _filter.GetEntity(i).Destroy();
                     continue;
                 }
@@ -118,7 +127,9 @@ namespace TD
                     target = projectileTarget,
                     debuffType = d.debuffType,
                     duration = d.duration,
-                    value = d.value
+                    periodTime = d.periodTime,
+                    targetEffectPrefab = d.targetEffectPrefab,
+                    value = d.value,
                 });
             }
         }
