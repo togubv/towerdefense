@@ -15,6 +15,7 @@ namespace TD
         public VoxelsGenerator voxelsGenerator;
         public UnitView[] unitPrefabs;
         public GameObject pathGhostPrefab;
+        public GameObject pathGhostCornerPrefab;
         public Transform unitsParent;
         public Transform buildingsParent;
         public Transform projectilesParent;
@@ -181,6 +182,7 @@ namespace TD
             _gameStateEntity.Get<LevelPathGhostComponent>() = new LevelPathGhostComponent
             {
                 ghostPrefab = pathGhostPrefab,
+                ghostCornerPrefab = pathGhostCornerPrefab,
                 ghostsParent = pathGhostsParent,
                 ghosts = new List<GameObject>()
             };

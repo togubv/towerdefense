@@ -7204,6 +7204,7 @@ MonoBehaviour:
   unitPrefabs:
   - {fileID: 1551404263075148910, guid: 64ae053d8004bff43b3bbfd879c6bed3, type: 3}
   pathGhostPrefab: {fileID: 4509456293885224510, guid: 062f58eebaa819242bd7a05f57def176, type: 3}
+  pathGhostCornerPrefab: {fileID: 1562256380477453979, guid: d399abe7a2f82c745a06777dcd3fd35e, type: 3}
   unitsParent: {fileID: 856398824}
   buildingsParent: {fileID: 176436625}
   projectilesParent: {fileID: 2081816784}
