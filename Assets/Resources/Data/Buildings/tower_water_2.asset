@@ -27,7 +27,9 @@ MonoBehaviour:
   _attackAoeRadius: 2
   _projectileDebuffs:
   - debuffType: 1
+    targetEffectPrefab: {fileID: 0}
     duration: 3
     value: 0.25
+    periodTime: 0
   _shootSounds:
   - TowerShoot

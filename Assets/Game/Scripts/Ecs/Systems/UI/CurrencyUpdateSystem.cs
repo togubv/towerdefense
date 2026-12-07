@@ -30,7 +30,7 @@ namespace TD
                 var playerCurrency = _gameStateEntity.Get<PlayerCurrencyComponent>();
 
                 _view.SetCurrencyValue(changed.currency, changed.value);
-                _buildView.UpdateBuildingsAvailables(playerCurrency.amount);
+                _buildView.UpdateCostAvailables(playerCurrency.amount);
                 _upgradeView.UpdateBuildingsAvailables(playerCurrency.amount);
 
                 _filter.GetEntity(i).Destroy();

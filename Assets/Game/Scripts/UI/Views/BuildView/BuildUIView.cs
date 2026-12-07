@@ -19,6 +19,8 @@ namespace TD
         [SerializeField] private float _moveBuidlingsContainerDuration = 0.5f;
 
         [Header("Town upgrades")]
+        [SerializeField] private BuildingSlotContainer _townUpgradeContainerPrefab;
+        [SerializeField] private Transform _townUpgradesParent;
         [SerializeField] private RectTransform _townUpgradesContainerRectT;
         [SerializeField] private Button _showTownUpgradesButton;
         [SerializeField] private Button _hidetownUpgradesButton;
@@ -30,6 +32,7 @@ namespace TD
         private Vector3 _townUpgradesContainerBasePos;
 
         private List<BuildingSlotContainer> _buildingSlots;
+        private List<BuildingSlotContainer> _townUpgrades;
 
         private EcsWorld _world;
 
@@ -37,28 +40,58 @@ namespace TD
         {
             _world = world;
             _buildingSlots = new List<BuildingSlotContainer>();
+            _townUpgrades = new List<BuildingSlotContainer>();
 
             _buildingsContainerBasePos = _buildingsContainerRectT.anchoredPosition;
             _townUpgradesContainerBasePos = _townUpgradesContainerRectT.anchoredPosition;
         }
 
-        public void InitSlots(BuildingPoolData[] buildings)
+        public void InitBuildings(BuildingPoolData[] buildings)
         {
             foreach (var b in buildings)
             {
                 var spawnedSlot = Instantiate(_slotContainerPrefab, _slotsParent);
-                spawnedSlot.Init(b);
+                spawnedSlot.Init(b.id, b.costs, b.title, b.icon);
                 _buildingSlots.Add(spawnedSlot);
 
-                spawnedSlot.EventClick += BuildingSlotClickHandler;
+                spawnedSlot.EventClick += ButtonClickHandler;
             }
         }
 
-        public void UpdateBuildingsAvailables(int[] amounts)
+        public void InitTownUpgrades(TownUpgradePoolData[] upgrades)
+        {
+            foreach (var u in upgrades)
+            {
+                var spawnedSlot = Instantiate(_townUpgradeContainerPrefab, _townUpgradesParent);
+                spawnedSlot.Init(u.upgradeType.ToString(), u.GetBaseCostValue(), u.title, u.icon);
+                _townUpgrades.Add(spawnedSlot);
+
+                spawnedSlot.EventClick += ButtonClickHandler;
+            }
+        }
+
+        public void UpdateCostAvailables(int[] amounts)
         {
             foreach (var b in _buildingSlots)
             {
                 b.UpdateAvailable(amounts);
+            }
+
+            foreach (var tu in _townUpgrades)
+            {
+                tu.UpdateAvailable(amounts);
+            }
+        }
+
+        public void SetTownUpgradeCosts(string id, CurrencyAmount[] costs)
+        {
+            foreach (var tu in _townUpgrades)
+            {
+                if (tu.id == id)
+                {
+                    tu.SetCost(costs);
+                    return;
+                }
             }
         }
 
@@ -90,19 +123,24 @@ namespace TD
             _ = HideTownUpgradesContainer(_townUpgradesContainerCts);
         }
 
-        private void BuildingSlotClickHandler(string buildingId)
+        private void ButtonClickHandler(UIRequestType requestType, string id)
         {
             var requestEntity = _world.NewEntity();
             ref var request = ref requestEntity.Get<ClickUIRequest>();
-            request.requestType = UIRequestType.BuildingSelect;
-            request.id = buildingId;
+            request.requestType = requestType;
+            request.id = id;
         }
 
         private void OnDestroy()
         {
             foreach (var b in _buildingSlots)
             {
-                b.EventClick -= BuildingSlotClickHandler;
+                b.EventClick -= ButtonClickHandler;
+            }
+
+            foreach (var tu in _townUpgrades)
+            {
+                tu.EventClick -= ButtonClickHandler;
             }
 
             DisposeCancellationToken(_buidlingsContainerCts, true);

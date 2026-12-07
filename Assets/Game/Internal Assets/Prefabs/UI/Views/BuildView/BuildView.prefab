@@ -653,6 +653,8 @@ MonoBehaviour:
   _showBuildingsButton: {fileID: 1015781272505134584}
   _hideBuildingsButton: {fileID: 5460119404686264121}
   _moveBuidlingsContainerDuration: 0.5
+  _townUpgradeContainerPrefab: {fileID: 3561061061418003272, guid: 0edef1adf95646e48aafbda4b64e827b, type: 3}
+  _townUpgradesParent: {fileID: 8469279192445568591}
   _townUpgradesContainerRectT: {fileID: 4713206181133364934}
   _showTownUpgradesButton: {fileID: 2881039231562777641}
   _hidetownUpgradesButton: {fileID: 1258097929030928124}

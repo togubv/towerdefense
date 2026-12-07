@@ -7,25 +7,33 @@ namespace TD
 {
     public class BuildingSlotContainer : MonoBehaviour
     {
-        public event Action<string> EventClick;
+        public event Action<UIRequestType, string> EventClick;
 
+        [SerializeField] private UIRequestType requestType;
         [SerializeField] private Button button;
         [SerializeField] private Image iconImage;
         [SerializeField] private TMP_Text titleText;
         [SerializeField] private Color notAvailableColor;
 
-        public BuildingPoolData data { get; private set; }
+        public string id { get; private set; }
+        public CurrencyAmount[] costs { get; private set; }
 
-        public void Init(BuildingPoolData data)
+        public void Init(string id, CurrencyAmount[] costs, string title, Sprite icon)
         {
-            this.data = data;
-            titleText.text = data.title;
-            iconImage.sprite = data.icon;
+            this.id = id;
+            titleText.text = title;
+            iconImage.sprite = icon;
+            SetCost(costs);
+        }
+
+        public void SetCost(CurrencyAmount[] costs)
+        {
+            this.costs = costs;
         }
 
         public void UpdateAvailable(int[] currencies)
         {
-            bool isAvailable = CurrencyUtility.CanPurchase(currencies, data.costs);
+            bool isAvailable = CurrencyUtility.CanPurchase(currencies, costs);
 
             if (isAvailable)
             {
@@ -41,7 +49,7 @@ namespace TD
         
         private void ClickHandler()
         {
-            EventClick?.Invoke(data.id);
+            EventClick?.Invoke(requestType, id);
         }
 
         private void OnEnable()

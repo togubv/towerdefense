@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TD.BuildingPoolData
   _prefab: {fileID: 7872748032756291049, guid: 703ea9df0cf5a4b4d8001190c7c5d533, type: 3}
   _projectilePrefab: {fileID: 88045521728570012, guid: 4da1b806ad06da141869cba3096c1f6a, type: 3}
+  _projectileDeathEffectPrefab: {fileID: 0}
   _title: Steam
   _description: 
   _icon: {fileID: 21300000, guid: 464802469703f7646b1478a6b17095d7, type: 3}
-  _costs:
-  - currency: 2
-    value: 1
+  _costs: []
   _upgrades: []
   _attackPerSeconds: 0.5
-  _attackRadius: 5
+  _attackRange: 3
+  _attackAoeRadius: 0
   _projectileDebuffs: []
   _shootSounds:
   - TowerShoot

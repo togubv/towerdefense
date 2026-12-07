@@ -11,6 +11,7 @@ namespace TD
         [SerializeField] private GameObject nextWaveContainer;
         [SerializeField] private Button nextWaveButton;
         [SerializeField] private CurrencyContainer[] _currencyContainers;
+        [SerializeField] private TMP_Text goldIncomeText;
 
         private EcsWorld _world;
 
@@ -38,6 +39,11 @@ namespace TD
                 var container = GetCurrencyContainer(currency);
                 container.SetValue(value);
             }
+        }
+
+        public void SetGoldIncomeValue(int value)
+        {
+            goldIncomeText.text = $"Income: {value}";
         }
 
         public void ShowNextWaveContainer()

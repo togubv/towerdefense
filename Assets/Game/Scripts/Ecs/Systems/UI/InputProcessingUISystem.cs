@@ -22,6 +22,14 @@ namespace TD
                         buildRequest.buildingId = clickRequest.id;
                         break;
 
+                    case UIRequestType.TownUpgrade:
+                        ref var townUpgradeRequest = ref requestEntity.Get<TownUpgradeRequest>();
+                        if (System.Enum.TryParse(clickRequest.id, out TownUpgradeType upgradeType))
+                        {
+                            townUpgradeRequest.upgradeType = upgradeType;
+                        }
+                        break;
+
                     case UIRequestType.NextWave:
                         requestEntity.Get<StartNextWaveRequest>();
                         break;

@@ -272,6 +272,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e63f40423e691f409ec180d72fdd751, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TD.BuildingSlotContainer
+  requestType: 1
   button: {fileID: 6276672090388169401}
   iconImage: {fileID: 6827423077651887470}
   titleText: {fileID: 8837992348521788584}

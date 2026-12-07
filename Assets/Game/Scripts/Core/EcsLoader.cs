@@ -26,6 +26,7 @@ namespace TD
         public float cameraRotateSpeed = 90f;
         public string startWaveId;
         public string[] baseBuildingIds;
+        public TownUpgradeType[] baseTownUpgradeIds;
         public Vector2Int startCell;
         public Vector2Int destinationCell;
         public CurrencyAmount[] startCurrencies;
@@ -114,9 +115,10 @@ namespace TD
                 // GAME
                 .Add(new CurrencySystem(_gameStateEntity))
                 .Add(new WaveSpawnSystem(_gridManager))
-                .Add(new WavesUpdateSystem(gameView, _staticData))
+                .Add(new WavesUpdateSystem(gameView, _staticData, _gameStateEntity))
 
                 .Add(new BuildRequestSystem(_gameStateEntity, _staticData))
+                .Add(new TownUpgradeRequestSystem(_gameStateEntity, _staticData, buildView, gameView))
                 .Add(new PlacementInitSystem(_staticData))
                 .Add(new PlacementUpdateSystem(_gameStateEntity, _gridManager))
                 .Add(new BuildSpawnSystem(_gridManager))
@@ -160,7 +162,14 @@ namespace TD
                 baseBuildings.Add(staticData.GetBuildingData(b));
             }
 
-            buildView.InitSlots(baseBuildings.ToArray());
+            var townUpgrades = new List<TownUpgradePoolData>();
+            foreach (var b in baseTownUpgradeIds)
+            {
+                townUpgrades.Add(staticData.GetTownUpgradeData(b));
+            }
+
+            buildView.InitBuildings(baseBuildings.ToArray());
+            buildView.InitTownUpgrades(townUpgrades.ToArray());
         }
 
         private void InitGameState()
@@ -185,6 +194,11 @@ namespace TD
                 ghostCornerPrefab = pathGhostCornerPrefab,
                 ghostsParent = pathGhostsParent,
                 ghosts = new List<GameObject>()
+            };
+
+            _gameStateEntity.Get<TownUpgradesComponent>() = new TownUpgradesComponent
+            {
+                upgrades = new List<TownUpgradeData>()
             };
         }
 

@@ -11,12 +11,15 @@ namespace TD
         private readonly EcsWorld _world;
         private readonly GameUIView _gameView;
         private readonly StaticDataProvider _staticData;
+        private readonly EcsEntity _gameStateEntity;
 
         public WavesUpdateSystem(GameUIView gameView,
-            StaticDataProvider staticData)
+            StaticDataProvider staticData,
+            EcsEntity gameStateEntity)
         {
             _gameView = gameView;
             _staticData = staticData;
+            _gameStateEntity = gameStateEntity;
         }
 
         public void Run()
@@ -35,6 +38,7 @@ namespace TD
 
                         if (wave.completedMobsAmount == wave.mobsAmount)
                         {
+                            RewardWaveGoldIncome();
                             _gameView.ShowNextWaveContainer();
                         }
                     }
@@ -74,6 +78,32 @@ namespace TD
 
                 _nextWave.GetEntity(i).Destroy();
             }
+        }
+
+        private void RewardWaveGoldIncome()
+        {
+            int goldIncomeValue = 0;
+
+            foreach (var u in _gameStateEntity.Get<TownUpgradesComponent>().upgrades)
+            {
+                if (u.upgradeType == TownUpgradeType.GoldIncome)
+                {
+                    goldIncomeValue = u.level;
+                }
+            }
+
+            var inreaseCurrencyEntity = _world.NewEntity();
+            ref var inreaseCurrency = ref inreaseCurrencyEntity.Get<IncreaseCurrencyCommand>();
+            inreaseCurrency.amount = new CurrencyAmount[]
+            {
+                new()
+                {
+                    currency = CurrencyType.Gold,
+                    value = goldIncomeValue
+                }
+            };
+
+            UnityEngine.Debug.Log($"Gold income reward: {goldIncomeValue}");
         }
     }
 }

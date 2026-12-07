@@ -24,11 +24,11 @@ MonoBehaviour:
   _upgrades:
   - data: {fileID: 11400000, guid: de351c4a4f5351d4aa2905e5e0a8592f, type: 2}
     costs:
-    - currency: 2
+    - currency: 3
       value: 0
   - data: {fileID: 11400000, guid: 72e62eeb472fa7842bec00761babfe67, type: 2}
     costs:
-    - currency: 3
+    - currency: 4
       value: 1
   - data: {fileID: 11400000, guid: 0dfda458b7ac1944c9a33fe0437ffd0b, type: 2}
     costs:
@@ -43,7 +43,9 @@ MonoBehaviour:
   _attackAoeRadius: 0
   _projectileDebuffs:
   - debuffType: 1
+    targetEffectPrefab: {fileID: 0}
     duration: 3
     value: 0.25
+    periodTime: 0
   _shootSounds:
   - TowerShoot

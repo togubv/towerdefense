@@ -7216,16 +7216,16 @@ MonoBehaviour:
   startWaveId: WavesDebug
   baseBuildingIds:
   - tower_base
+  - tower_water_1
   - tower_fire_1
+  baseTownUpgradeIds: 00000000
   startCell: {x: 5, y: 14}
   destinationCell: {x: 5, y: 2}
   startCurrencies:
-  - currency: 3
-    value: 3
-  - currency: 5
-    value: 1
   - currency: 2
     value: 2
+  - currency: 3
+    value: 1
   objectClickInput: {fileID: 879990342}
   inputReader: {fileID: 879990343}
   soundManager: {fileID: 879990344}
@@ -16267,6 +16267,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8039949580467568109, guid: ff2c437e560925b499daf85d21548a82, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8636610131810664526, guid: ff2c437e560925b499daf85d21548a82, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8636610131810664526, guid: ff2c437e560925b499daf85d21548a82, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8636610131810664526, guid: ff2c437e560925b499daf85d21548a82, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8636610131810664526, guid: ff2c437e560925b499daf85d21548a82, type: 3}
+      propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
